@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="3300" height="2200">
+ <g id="Notes"><rect width="3300" height="2200" style="fill:white"/><text id="template-version" x="3036" y="1933" style="text-anchor:end">Template v.3.0</text></g>
+ <g id="Guides">
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1400.4" x2="1400.4" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1512.4" x2="1512.4" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols"><g id="Regular-M"><path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary" d="M1423.500 1137.770C1415.713 1137.770 1409.400 1131.457 1409.400 1123.670L1409.400 1057.870C1409.400 1050.083 1415.713 1043.770 1423.500 1043.770L1489.300 1043.770C1497.087 1043.770 1503.400 1050.083 1503.400 1057.870L1503.400 1123.670C1503.400 1131.457 1497.087 1137.770 1489.300 1137.770L1437.600 1137.770ZM1418.800 1095.470L1418.800 1123.670C1418.800 1126.266 1420.904 1128.370 1423.500 1128.370L1432.900 1128.370L1432.900 1095.470ZM1442.300 1128.370L1470.500 1128.370L1470.500 1095.470L1442.300 1095.470ZM1479.900 1095.470L1479.900 1128.370L1489.300 1128.370C1491.896 1128.370 1494.000 1126.266 1494.000 1123.670L1494.000 1095.470ZM1423.500 1053.170C1420.904 1053.170 1418.800 1055.274 1418.800 1057.870L1418.800 1086.070L1451.700 1086.070L1451.700 1053.170ZM1461.100 1053.170L1461.100 1086.070L1494.000 1086.070L1494.000 1057.870C1494.000 1055.274 1491.896 1053.170 1489.300 1053.170Z"/></g></g>
+</svg>

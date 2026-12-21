@@ -1,53 +1,104 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "adjustDelta" : {
+    "addAPriceText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ أثناء السحب · %2$@"
+            "value" : "%@ · أضف سعرًا لتضمينها"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ while dragging · %2$@"
+            "value" : "%@ · Add a price to include it"
           }
         }
       }
     },
-    "adjustHint" : {
+    "addPrice" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ارفع إصبعك لتثبيته"
+            "value" : "أضف سعرًا"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lift your finger to place it"
+            "value" : "Add price"
           }
         }
       }
     },
-    "appName" : {
+    "addYourLogo" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plotwise"
+            "value" : "أضف شعارك"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plotwise"
+            "value" : "Add your logo"
+          }
+        }
+      }
+    },
+    "allMaterialsForText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل المواد لهذه المنطقة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All materials for this zone"
+          }
+        }
+      }
+    },
+    "allowLocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السماح بالموقع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow location"
+          }
+        }
+      }
+    },
+    "app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "التطبيق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
           }
         }
       }
@@ -69,19 +120,104 @@
         }
       }
     },
-    "businessChooseLogo" : {
+    "areaMaterialPerimeter" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر الشعار"
+            "value" : "%1$@ · %2$@ · محيط %3$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choose logo"
+            "value" : "%1$@ · %2$@ · %3$@ perimeter"
+          }
+        }
+      }
+    },
+    "at" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ بسماكة %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "automatic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلقائي · %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic · %@"
+          }
+        }
+      }
+    },
+    "backToMyText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العودة إلى مشروعي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to my project"
+          }
+        }
+      }
+    },
+    "backyard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفناء الخلفي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backyard"
+          }
+        }
+      }
+    },
+    "backyardLawn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عشب الفناء الخلفي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backyard lawn"
           }
         }
       }
@@ -103,74 +239,6 @@
         }
       }
     },
-    "businessEmail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "البريد الإلكتروني"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Email"
-          }
-        }
-      }
-    },
-    "businessEmailPlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "you@yourbusiness.com"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "you@yourbusiness.com"
-          }
-        }
-      }
-    },
-    "businessLogo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شعارك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your logo"
-          }
-        }
-      }
-    },
-    "businessLogoHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PNG أو JPG. يظهر أعلى كل عرض سعر."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PNG or JPG. Shows at the top of every quote."
-          }
-        }
-      }
-    },
     "businessName" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -188,138 +256,19 @@
         }
       }
     },
-    "businessNamePlaceholder" : {
+    "byTheFoot" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جرين إدج لتنسيق الحدائق"
+            "value" : "بالقدم الطولي"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Green Edge Landscaping"
-          }
-        }
-      }
-    },
-    "businessPhone" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الهاتف"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phone"
-          }
-        }
-      }
-    },
-    "businessPhonePlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "رقم هاتفك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your phone number"
-          }
-        }
-      }
-    },
-    "businessPreview" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "كيف يبدو في عرض السعر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How it looks on a quote"
-          }
-        }
-      }
-    },
-    "businessPreviewContact" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الهاتف · البريد"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phone · Email"
-          }
-        }
-      }
-    },
-    "businessPreviewName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسم نشاطك التجاري"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your business name"
-          }
-        }
-      }
-    },
-    "businessWebsite" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الموقع الإلكتروني (اختياري)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Website (optional)"
-          }
-        }
-      }
-    },
-    "businessWebsitePlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yourbusiness.com"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yourbusiness.com"
+            "value" : "by the foot"
           }
         }
       }
@@ -341,6 +290,176 @@
         }
       }
     },
+    "cancelCutOut" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إلغاء الجزء المقتطع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel cut-out"
+          }
+        }
+      }
+    },
+    "chooseLogo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر الشعار"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose logo"
+          }
+        }
+      }
+    },
+    "chooseSodMulchText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر النجيل أو النشارة أو البلاط أو السور وأضف أسعارك. يحوّلها Plotwise إلى عرض سعر PDF أنيق ترسله من هاتفك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose sod, mulch, pavers or fence and add your own prices. Plotwise turns them into a clean PDF quote you can send from your phone."
+          }
+        }
+      }
+    },
+    "client" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العميل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client"
+          }
+        }
+      }
+    },
+    "clientName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم العميل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client name"
+          }
+        }
+      }
+    },
+    "closeCutOut" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق الجزء المقتطع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close cut-out"
+          }
+        }
+      }
+    },
+    "closeShape" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق الشكل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close shape"
+          }
+        }
+      }
+    },
+    "closeTheCutOutText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أغلق الجزء المقتطع لتُطرح مساحته من العشب."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close the cut-out and its area comes off the lawn."
+          }
+        }
+      }
+    },
+    "cornerPlaced" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم وضع الركن %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner %lld placed"
+          }
+        }
+      }
+    },
+    "corners" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأركان"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corners"
+          }
+        }
+      }
+    },
     "createQuotePdf" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -358,92 +477,24 @@
         }
       }
     },
-    "cutoutBody" : {
+    "currency" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أغلق الجزء المقتطع لتُطرح مساحته من العشب."
+            "value" : "العملة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Close the cut-out and its area comes off the lawn."
+            "value" : "Currency"
           }
         }
       }
     },
-    "cutoutCancel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إلغاء الجزء المقتطع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel cut-out"
-          }
-        }
-      }
-    },
-    "cutoutClose" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إغلاق الجزء المقتطع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close cut-out"
-          }
-        }
-      }
-    },
-    "cutoutHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الجزء المقتطع: اضغط على ركنه الأول للإغلاق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cut-out: tap its first corner to close"
-          }
-        }
-      }
-    },
-    "cutoutNameLabel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الاسم"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
-          }
-        }
-      }
-    },
-    "cutoutOverline" : {
+    "cutOut" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -460,7 +511,7 @@
         }
       }
     },
-    "cutoutStatCutouts" : {
+    "cutOuts" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -473,6 +524,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cut-outs"
+          }
+        }
+      }
+    },
+    "cutOutTapItsText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الجزء المقتطع: اضغط على ركنه الأول للإغلاق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut-out: tap its first corner to close"
+          }
+        }
+      }
+    },
+    "defaultWaste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدر الافتراضي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default waste"
           }
         }
       }
@@ -511,75 +596,24 @@
         }
       }
     },
-    "drawingBody" : {
+    "draft" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تظهر المساحة عند إغلاق الشكل."
+            "value" : "مسودة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The area appears when the shape is closed."
+            "value" : "Draft"
           }
         }
       }
     },
-    "drawingCloseShape" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إغلاق الشكل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close shape"
-          }
-        }
-      }
-    },
-    "drawingEdgesUnit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قدم من الحواف"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ft of edges"
-          }
-        }
-      }
-    },
-    "drawingHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اضغط على الركن الأول للإغلاق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the first corner to close"
-          }
-        }
-      }
-    },
-    "drawingOverline" : {
+    "drawing" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -596,36 +630,87 @@
         }
       }
     },
-    "drawingStatCorners" : {
+    "driveway" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأركان"
+            "value" : "ممر السيارات"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corners"
+            "value" : "Driveway"
           }
         }
       }
     },
-    "drawingUndoCorner" : {
+    "eachZoneGetsText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تراجع عن الركن"
+            "value" : "لكل منطقة شكلها ومادتها وسعرها، ويجمعها عرض السعر كلها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Undo corner"
+            "value" : "Each zone gets its own shape, material and price. The quote adds them all up."
+          }
+        }
+      }
+    },
+    "editDetails" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعديل التفاصيل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit details"
+          }
+        }
+      }
+    },
+    "email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البريد الإلكتروني"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        }
+      }
+    },
+    "emailPlaceholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "you@yourbusiness.com"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "you@yourbusiness.com"
           }
         }
       }
@@ -647,6 +732,91 @@
         }
       }
     },
+    "estimateNotAText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملاحظة «تقدير، وليس مسحًا»"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Estimate, not a survey” note"
+          }
+        }
+      }
+    },
+    "fence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سور"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fence"
+          }
+        }
+      }
+    },
+    "fences" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأسوار"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fences"
+          }
+        }
+      }
+    },
+    "forPaversOrText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للبلاط أو الخرسانة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for pavers or concrete"
+          }
+        }
+      }
+    },
+    "forSodOrText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "للنجيل أو البذور"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for sod or seed"
+          }
+        }
+      }
+    },
     "freePlan" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -664,53 +834,240 @@
         }
       }
     },
-    "invalidBanner" : {
+    "frontYard" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضلعان متقاطعان. اسحب ركنًا أحمر لإصلاح الشكل."
+            "value" : "الفناء الأمامي"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two edges cross. Drag a red corner to fix the shape."
+            "value" : "Front yard"
           }
         }
       }
     },
-    "invalidBody" : {
+    "frontYardAndText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعود المساحة والتقدير عندما يتوقف تقاطع الأضلاع."
+            "value" : "الفناء الأمامي والخلفي في مشروع واحد، بعد طرح المسبح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The area and the estimate come back when the edges stop crossing."
+            "value" : "Front yard and backyard in one project, minus the pool."
           }
         }
       }
     },
-    "invalidTopbar" : {
+    "ftOfEdges" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يُحفظ: أصلح الشكل"
+            "value" : "قدم من الحواف"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not saved: fix the shape"
+            "value" : "ft of edges"
+          }
+        }
+      }
+    },
+    "ftOfFence" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قدم من السور"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ft of fence"
+          }
+        }
+      }
+    },
+    "getPro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "احصل على Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Pro"
+          }
+        }
+      }
+    },
+    "getStarted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get started"
+          }
+        }
+      }
+    },
+    "greenEdgeLandscaping" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جرين إدج لتنسيق الحدائق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green Edge Landscaping"
+          }
+        }
+      }
+    },
+    "help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساعدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help"
+          }
+        }
+      }
+    },
+    "helpAndFeedback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساعدة والملاحظات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help and feedback"
+          }
+        }
+      }
+    },
+    "howItLooksText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف يبدو في عرض السعر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How it looks on a quote"
+          }
+        }
+      }
+    },
+    "inclWaste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، شامل %2$@ هدر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, incl. %2$@ waste"
+          }
+        }
+      }
+    },
+    "inTheQuote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضمن العرض"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the quote"
+          }
+        }
+      }
+    },
+    "iphoneLanguage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لغة الجهاز"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone language"
+          }
+        }
+      }
+    },
+    "item" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البند"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item"
           }
         }
       }
@@ -732,257 +1089,87 @@
         }
       }
     },
-    "languageSystem" : {
+    "lawns" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لغة الجهاز"
+            "value" : "المسطحات الخضراء"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone language"
+            "value" : "Lawns"
           }
         }
       }
     },
-    "locationAllow" : {
+    "liftYourFingerText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السماح بالموقع"
+            "value" : "ارفع إصبعك لتثبيته"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow location"
+            "value" : "Lift your finger to place it"
           }
         }
       }
     },
-    "locationBody" : {
+    "logo" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يستخدم Plotwise موقعك فقط لفتح الخريطة عند فنائك، ولا يحفظ موقعك أو يشاركه أبدًا."
+            "value" : "الشعار"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plotwise uses your location only to open the map at your yard. It never stores or shares where you are."
+            "value" : "Logo"
           }
         }
       }
     },
-    "locationChangeLater" : {
+    "madeWithPlotwise" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكنك تغيير ذلك في أي وقت من الإعدادات."
+            "value" : "صُنع باستخدام Plotwise"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change this any time in Settings."
+            "value" : "Made with Plotwise"
           }
         }
       }
     },
-    "locationSearchInstead" : {
+    "materialsPrices" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تفضّل ذلك؟ ابحث عن أي عنوان بدلًا منه"
+            "value" : "المواد والأسعار"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prefer not to? Search any address instead"
-          }
-        }
-      }
-    },
-    "locationTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابدأ من حيث تقف"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start where you're standing"
-          }
-        }
-      }
-    },
-    "locationWhileUsing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فقط أثناء استخدام التطبيق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only while you use the app"
-          }
-        }
-      }
-    },
-    "mapSearchAddress" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ابحث عن عنوان"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search an address"
-          }
-        }
-      }
-    },
-    "mapTopbarSaved" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قطعة %@ · محفوظ"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plot %@ · Saved"
-          }
-        }
-      }
-    },
-    "mapTopbarSaving" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · جارٍ الحفظ…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · Saving…"
-          }
-        }
-      }
-    },
-    "mapTopbarSavingShort" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "جارٍ الحفظ…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saving…"
-          }
-        }
-      }
-    },
-    "materialFence" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سور"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fence"
-          }
-        }
-      }
-    },
-    "materialMulch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نشارة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulch"
-          }
-        }
-      }
-    },
-    "materialPavers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بلاط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pavers"
-          }
-        }
-      }
-    },
-    "materialSod" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نجيل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sod"
+            "value" : "Materials & prices"
           }
         }
       }
@@ -1004,6 +1191,40 @@
         }
       }
     },
+    "measureAYardText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قِس فناءً أو قطعة أرض أو سطحًا. كل ما تقيسه يُحفظ هنا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measure a yard, a lot or a roof. Everything you measure is saved here."
+          }
+        }
+      }
+    },
+    "measuredFromSatelliteText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقاس من صور الأقمار الصناعية. هذا تقدير وليس مسحًا رسميًا للأرض: يُرجى تأكيد القياسات في الموقع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured from satellite imagery. This is an estimate, not a land survey: please confirm measurements on site."
+          }
+        }
+      }
+    },
     "measureEstimateDetail" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1021,138 +1242,104 @@
         }
       }
     },
-    "measureEstimateTitle" : {
+    "measurements" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@، مع %2$@ هدر"
+            "value" : "القياسات"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, with %2$@ waste"
+            "value" : "Measurements"
           }
         }
       }
     },
-    "measureOverline" : {
+    "measureTheGroundText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · المنطقة %2$@"
+            "value" : "قِس الأرض. وسعّر العمل."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · Zone %2$@"
+            "value" : "Measure the ground. Price the job."
           }
         }
       }
     },
-    "measureStatCutout" : {
+    "mulch" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المسبح المقتطع"
+            "value" : "نشارة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pool cut-out"
+            "value" : "Mulch"
           }
         }
       }
     },
-    "measureStatPerimeter" : {
+    "myLogo" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المحيط"
+            "value" : "شعاري"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perimeter"
+            "value" : "My logo"
           }
         }
       }
     },
-    "measureStatSides" : {
+    "name" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأضلاع"
+            "value" : "الاسم"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sides"
+            "value" : "Name"
           }
         }
       }
     },
-    "newMapBody" : {
+    "nameSaving" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط على الخريطة لوضع أول ركن."
+            "value" : "%@ · جارٍ الحفظ…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the map to place your first corner."
-          }
-        }
-      }
-    },
-    "newMapTip" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قرّب الخريطة للحصول على أدق الحواف."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom in close for the most exact edges."
-          }
-        }
-      }
-    },
-    "newMapTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أين الأرض؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where's the ground?"
+            "value" : "%@ · Saving…"
           }
         }
       }
@@ -1174,6 +1361,23 @@
         }
       }
     },
+    "newZone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "منطقة جديدة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New zone"
+          }
+        }
+      }
+    },
     "next" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1187,6 +1391,108 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Next"
+          }
+        }
+      }
+    },
+    "noAccountNeededText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا حاجة إلى حساب. تبقى مشاريعك على iPhone وفي iCloud الخاص بك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account needed. Projects stay on your iPhone and in your iCloud."
+          }
+        }
+      }
+    },
+    "noMadeWithText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بدون سطر «صُنع باستخدام Plotwise» في ملفاتك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No “Made with Plotwise” line on your PDFs."
+          }
+        }
+      }
+    },
+    "noProjectsYet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد مشاريع بعد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No projects yet"
+          }
+        }
+      }
+    },
+    "north" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ش"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N"
+          }
+        }
+      }
+    },
+    "noSubscriptionNoText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بلا اشتراك وبلا إعلانات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No subscription, no ads."
+          }
+        }
+      }
+    },
+    "noteToTheText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ملاحظة للعميل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note to the client"
           }
         }
       }
@@ -1208,206 +1514,138 @@
         }
       }
     },
-    "onboardingDrawBody" : {
+    "notSavedFixText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضع وتدًا على كل ركن في الفناء، واسحب أي وتد لضبطه بدقة مع عدسة مكبّرة تحت إصبعك. واقتطع المسبح أو المخزن بالطريقة نفسها."
+            "value" : "لم يُحفظ: أصلح الشكل"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Put a stake on every corner of the yard. Drag any stake to fine-tune it, with a magnifier under your finger. Cut out the pool or shed the same way."
+            "value" : "Not saved: fix the shape"
           }
         }
       }
     },
-    "onboardingDrawHint" : {
+    "notSet" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط على الركن الأول لإغلاق الشكل."
+            "value" : "غير محدد"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the first corner to close the shape."
+            "value" : "Not set"
           }
         }
       }
     },
-    "onboardingDrawTitle" : {
+    "number" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اضغط على كل ركن. هذا كل شيء."
+            "value" : "رقم %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap each corner. That's it."
+            "value" : "No. %@"
           }
         }
       }
     },
-    "onboardingDrawToast" : {
+    "ofFreeProjectsText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم وضع الركن %lld"
+            "value" : "استُخدمت %1$lld من %2$lld مشاريع مجانية"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Corner %lld placed"
+            "value" : "%1$lld of %2$lld free projects used"
           }
         }
       }
     },
-    "onboardingGetStarted" : {
+    "ofProjectsUsed" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ابدأ"
+            "value" : "استُخدمت %1$lld من %2$lld مشاريع"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get started"
+            "value" : "%1$lld of %2$lld projects used"
           }
         }
       }
     },
-    "onboardingMeasureBody" : {
+    "oneTimePurchase" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حدّد فناءً أو قطعة أرض أو سطحًا على خريطة القمر الصناعي، واحصل على المساحة والمواد وعرض سعر جاهز للإرسال."
+            "value" : "شراء لمرة واحدة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Outline a yard, a lot or a roof on the satellite map. Get the area, the materials and a quote you can send."
+            "value" : "One-time purchase"
           }
         }
       }
     },
-    "onboardingMeasureCardEstimate" : {
+    "onlyWhileYouText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تقدير النجيل"
+            "value" : "فقط أثناء استخدام التطبيق"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sod estimate"
+            "value" : "Only while you use the app"
           }
         }
       }
     },
-    "onboardingMeasureCardTitle" : {
+    "onThePdf" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عشب الفناء الخلفي"
+            "value" : "على ملف PDF"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Backyard lawn"
-          }
-        }
-      }
-    },
-    "onboardingMeasurePrivacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا حاجة إلى حساب. تبقى مشاريعك على iPhone وفي iCloud الخاص بك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No account needed. Projects stay on your iPhone and in your iCloud."
-          }
-        }
-      }
-    },
-    "onboardingMeasureTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قِس الأرض. وسعّر العمل."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Measure the ground. Price the job."
-          }
-        }
-      }
-    },
-    "onboardingPriceBody" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر النجيل أو النشارة أو البلاط أو السور وأضف أسعارك. يحوّلها Plotwise إلى عرض سعر PDF أنيق ترسله من هاتفك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose sod, mulch, pavers or fence and add your own prices. Plotwise turns them into a clean PDF quote you can send from your phone."
-          }
-        }
-      }
-    },
-    "onboardingPriceTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سعّره. وأرسل العرض."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Price it. Send the quote."
+            "value" : "On the PDF"
           }
         }
       }
@@ -1429,160 +1667,75 @@
         }
       }
     },
-    "paywallFeatureLogo" : {
+    "outlineAYardText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "عروض أسعار بشعارك"
+            "value" : "حدّد فناءً أو قطعة أرض أو سطحًا على خريطة القمر الصناعي، واحصل على المساحة والمواد وعرض سعر جاهز للإرسال."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quotes with your logo"
+            "value" : "Outline a yard, a lot or a roof on the satellite map. Get the area, the materials and a quote you can send."
           }
         }
       }
     },
-    "paywallFeatureLogoDetail" : {
+    "patio" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بدون سطر «صُنع باستخدام Plotwise» في ملفاتك."
+            "value" : "الساحة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No “Made with Plotwise” line on your PDFs."
+            "value" : "Patio"
           }
         }
       }
     },
-    "paywallFeatureProjects" : {
+    "patios" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مشاريع بلا حدود"
+            "value" : "الساحات"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlimited projects"
+            "value" : "Patios"
           }
         }
       }
     },
-    "paywallFeatureProjectsDetail" : {
+    "pavers" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الخطة المجانية تحتفظ بـ ٣ فقط."
+            "value" : "بلاط"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The free plan keeps 3."
+            "value" : "Pavers"
           }
         }
       }
     },
-    "paywallFeatureZones" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مناطق وأجزاء مقتطعة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zones and cut-outs"
-          }
-        }
-      }
-    },
-    "paywallFeatureZonesDetail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الفناء الأمامي والخلفي في مشروع واحد، بعد طرح المسبح."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Front yard and backyard in one project, minus the pool."
-          }
-        }
-      }
-    },
-    "paywallPlanDetail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بلا اشتراك وبلا إعلانات."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No subscription, no ads."
-          }
-        }
-      }
-    },
-    "paywallPlanTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شراء لمرة واحدة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One-time purchase"
-          }
-        }
-      }
-    },
-    "paywallPrivacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخصوصية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy"
-          }
-        }
-      }
-    },
-    "paywallSubtitle" : {
+    "payOnceMeasureText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -1599,24 +1752,126 @@
         }
       }
     },
-    "paywallTerms" : {
+    "perimeter" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الشروط"
+            "value" : "المحيط"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms"
+            "value" : "Perimeter"
           }
         }
       }
     },
-    "paywallTitle" : {
+    "phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهاتف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone"
+          }
+        }
+      }
+    },
+    "phoneEmail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهاتف · البريد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone · Email"
+          }
+        }
+      }
+    },
+    "phoneEmailPlaceholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[الهاتف] · [البريد]"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Phone] · [Email]"
+          }
+        }
+      }
+    },
+    "planDrawing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رسم المخطط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan drawing"
+          }
+        }
+      }
+    },
+    "plotSaved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قطعة %@ · محفوظ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plot %@ · Saved"
+          }
+        }
+      }
+    },
+    "plotwise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plotwise"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plotwise"
+          }
+        }
+      }
+    },
+    "plotwisePro" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -1633,70 +1888,155 @@
         }
       }
     },
-    "paywallUnlock" : {
+    "plotwiseUsesYourText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "افتح Pro مقابل %@"
+            "value" : "يستخدم Plotwise موقعك فقط لفتح الخريطة عند فنائك، ولا يحفظ موقعك أو يشاركه أبدًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock Pro for %@"
+            "value" : "Plotwise uses your location only to open the map at your yard. It never stores or shares where you are."
           }
         }
       }
     },
-    "pricesAddPrice" : {
+    "pngOrJpgText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أضف سعرًا"
+            "value" : "PNG أو JPG. يظهر أعلى كل عرض سعر."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add price"
+            "value" : "PNG or JPG. Shows at the top of every quote."
           }
         }
       }
     },
-    "pricesAllMaterials" : {
+    "poolCutOut" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "كل المواد لهذه المنطقة"
+            "value" : "المسبح المقتطع"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All materials for this zone"
+            "value" : "Pool cut-out"
           }
         }
       }
     },
-    "pricesBody" : {
+    "preferNotToText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أسعارك محفوظة لكل مشروع. Plotwise لا يخمّنها أبدًا."
+            "value" : "لا تفضّل ذلك؟ ابحث عن أي عنوان بدلًا منه"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your prices, saved for every project. Plotwise never guesses them."
+            "value" : "Prefer not to? Search any address instead"
+          }
+        }
+      }
+    },
+    "preparedFor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مُعدّ لـ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PREPARED FOR"
+          }
+        }
+      }
+    },
+    "previewQuote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينة العرض"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview quote"
+          }
+        }
+      }
+    },
+    "price" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price"
+          }
+        }
+      }
+    },
+    "priceItSendText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سعّره. وأرسل العرض."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price it. Send the quote."
+          }
+        }
+      }
+    },
+    "pricePer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السعر لكل %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price per %@"
           }
         }
       }
@@ -1718,87 +2058,36 @@
         }
       }
     },
-    "pricesInQuote" : {
+    "privacy" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ضمن العرض"
+            "value" : "الخصوصية"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In the quote"
+            "value" : "Privacy"
           }
         }
       }
     },
-    "pricesMulchQuantity" : {
+    "privacyAndTerms" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ بسماكة %2$@"
+            "value" : "الخصوصية والشروط"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ at %2$@"
-          }
-        }
-      }
-    },
-    "pricesPricePerUnit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السعر لكل %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Price per %@"
-          }
-        }
-      }
-    },
-    "pricesTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المواد والأسعار"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Materials & prices"
-          }
-        }
-      }
-    },
-    "pricesWaste" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الهدر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Waste"
+            "value" : "Privacy and terms"
           }
         }
       }
@@ -1820,6 +2109,23 @@
         }
       }
     },
+    "proGivesYouText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مع Pro تحصل على مشاريع ومناطق وأجزاء مقتطعة بلا حدود، وعروض أسعار بشعارك. دفعة واحدة، بلا اشتراك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro gives you unlimited projects, zones and cut-outs, and quotes with your logo. One payment, no subscription."
+          }
+        }
+      }
+    },
     "projects" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1833,193 +2139,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Projects"
-          }
-        }
-      }
-    },
-    "projectsEmptyBody" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قِس فناءً أو قطعة أرض أو سطحًا. كل ما تقيسه يُحفظ هنا."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Measure a yard, a lot or a roof. Everything you measure is saved here."
-          }
-        }
-      }
-    },
-    "projectsEmptyExamples" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ما يمكنك قياسه"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What you can measure"
-          }
-        }
-      }
-    },
-    "projectsEmptyFences" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الأسوار"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fences"
-          }
-        }
-      }
-    },
-    "projectsEmptyFencesDetail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بالقدم الطولي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "by the foot"
-          }
-        }
-      }
-    },
-    "projectsEmptyLawns" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المسطحات الخضراء"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lawns"
-          }
-        }
-      }
-    },
-    "projectsEmptyLawnsDetail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "للنجيل أو البذور"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "for sod or seed"
-          }
-        }
-      }
-    },
-    "projectsEmptyPatios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الساحات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Patios"
-          }
-        }
-      }
-    },
-    "projectsEmptyPatiosDetail" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "للبلاط أو الخرسانة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "for pavers or concrete"
-          }
-        }
-      }
-    },
-    "projectsEmptyTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا توجد مشاريع بعد"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No projects yet"
-          }
-        }
-      }
-    },
-    "projectsFreeLimit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استُخدمت %1$lld من %2$lld مشاريع مجانية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %2$lld free projects used"
-          }
-        }
-      }
-    },
-    "projectsProPitch" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مع Pro تحصل على مشاريع ومناطق وأجزاء مقتطعة بلا حدود، وعروض أسعار بشعارك. دفعة واحدة، بلا اشتراك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro gives you unlimited projects, zones and cut-outs, and quotes with your logo. One payment, no subscription."
           }
         }
       }
@@ -2109,381 +2228,92 @@
         }
       }
     },
-    "projectsSearchPlaceholder" : {
+    "projectZone" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ابحث في المشاريع أو العناوين"
+            "value" : "%1$@ · المنطقة %2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search projects or addresses"
+            "value" : "%1$@ · Zone %2$@"
           }
         }
       }
     },
-    "projectsSectionThisWeek" : {
+    "putAStakeText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هذا الأسبوع"
+            "value" : "ضع وتدًا على كل ركن في الفناء، واسحب أي وتد لضبطه بدقة مع عدسة مكبّرة تحت إصبعك. واقتطع المسبح أو المخزن بالطريقة نفسها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This week"
+            "value" : "Put a stake on every corner of the yard. Drag any stake to fine-tune it, with a magnifier under your finger. Cut out the pool or shed the same way."
           }
         }
       }
     },
-    "projectsSeePro" : {
+    "qty" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اعرف المزيد عن Pro"
+            "value" : "الكمية"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See Pro"
+            "value" : "Qty"
           }
         }
       }
     },
-    "projectsStatusDraft" : {
+    "quote" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مسودة"
+            "value" : "عرض السعر"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draft"
+            "value" : "Quote"
           }
         }
       }
     },
-    "projectsStatusQuoteReady" : {
+    "quoteCaps" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "العرض جاهز"
+            "value" : "عرض سعر"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quote ready"
+            "value" : "QUOTE"
           }
         }
       }
     },
-    "projectsStatusQuoteSent" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تم إرسال العرض"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quote sent"
-          }
-        }
-      }
-    },
-    "proSuccessAddLogo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أضف شعارك"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add your logo"
-          }
-        }
-      }
-    },
-    "proSuccessBack" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العودة إلى مشروعي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back to my project"
-          }
-        }
-      }
-    },
-    "proSuccessBody" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شكرًا لدعمك تطبيقًا مستقلًا. كل شيء مفتوح الآن، وإلى الأبد."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thank you for backing an independent app. Everything is unlocked, for good."
-          }
-        }
-      }
-    },
-    "proSuccessTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "أنت الآن Pro"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You're Pro"
-          }
-        }
-      }
-    },
-    "quoteBusinessPlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "[اسم نشاطك التجاري]"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "[Your business name]"
-          }
-        }
-      }
-    },
-    "quoteContactPlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "[الهاتف] · [البريد]"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "[Phone] · [Email]"
-          }
-        }
-      }
-    },
-    "quoteDetailsClientName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اسم العميل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Client name"
-          }
-        }
-      }
-    },
-    "quoteDetailsClientNamePlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لمن هذا العرض؟"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Who is this quote for?"
-          }
-        }
-      }
-    },
-    "quoteDetailsMyLogo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "شعاري"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My logo"
-          }
-        }
-      }
-    },
-    "quoteDetailsNote" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملاحظة للعميل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Note to the client"
-          }
-        }
-      }
-    },
-    "quoteDetailsPlanDrawing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "رسم المخطط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plan drawing"
-          }
-        }
-      }
-    },
-    "quoteDetailsPreview" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "معاينة العرض"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preview quote"
-          }
-        }
-      }
-    },
-    "quoteDetailsSectionClient" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العميل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Client"
-          }
-        }
-      }
-    },
-    "quoteDetailsSectionOnPdf" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "على ملف PDF"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "On the PDF"
-          }
-        }
-      }
-    },
-    "quoteDetailsSectionZones" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المناطق في هذا العرض"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zones in this quote"
-          }
-        }
-      }
-    },
-    "quoteDetailsSiteAddress" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عنوان الموقع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Site address"
-          }
-        }
-      }
-    },
-    "quoteDetailsTitle" : {
+    "quoteDetails" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -2496,23 +2326,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quote details"
-          }
-        }
-      }
-    },
-    "quoteDetailsTotal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إجمالي العرض"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quote total"
           }
         }
       }
@@ -2534,274 +2347,104 @@
         }
       }
     },
-    "quoteDetailsZoneNeedsPrice" : {
+    "quoteReady" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · أضف سعرًا لتضمينها"
+            "value" : "العرض جاهز"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · Add a price to include it"
+            "value" : "Quote ready"
           }
         }
       }
     },
-    "quoteDocDisclaimer" : {
+    "quotes" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مقاس من صور الأقمار الصناعية. هذا تقدير وليس مسحًا رسميًا للأرض: يُرجى تأكيد القياسات في الموقع."
+            "value" : "عروض الأسعار"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Measured from satellite imagery. This is an estimate, not a land survey: please confirm measurements on site."
+            "value" : "Quotes"
           }
         }
       }
     },
-    "quoteDocItem" : {
+    "quoteSent" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "البند"
+            "value" : "تم إرسال العرض"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Item"
+            "value" : "Quote sent"
           }
         }
       }
     },
-    "quoteDocLine" : {
+    "quotesWithYourText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@، شامل %2$@ هدر"
+            "value" : "عروض أسعار بشعارك"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, incl. %2$@ waste"
+            "value" : "Quotes with your logo"
           }
         }
       }
     },
-    "quoteDocMadeWith" : {
+    "quoteTotal" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صُنع باستخدام Plotwise"
+            "value" : "إجمالي العرض"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Made with Plotwise"
+            "value" : "Quote total"
           }
         }
       }
     },
-    "quoteDocNorth" : {
+    "recent" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ش"
+            "value" : "الأخيرة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "N"
-          }
-        }
-      }
-    },
-    "quoteDocNumber" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "رقم %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No. %@"
-          }
-        }
-      }
-    },
-    "quoteDocOverline" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عرض سعر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "QUOTE"
-          }
-        }
-      }
-    },
-    "quoteDocPreparedFor" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مُعدّ لـ"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PREPARED FOR"
-          }
-        }
-      }
-    },
-    "quoteDocPrice" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السعر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Price"
-          }
-        }
-      }
-    },
-    "quoteDocQuantity" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الكمية"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qty"
-          }
-        }
-      }
-    },
-    "quoteDocSummary" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ · محيط %3$@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ · %3$@ perimeter"
-          }
-        }
-      }
-    },
-    "quoteEditDetails" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعديل التفاصيل"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit details"
-          }
-        }
-      }
-    },
-    "quoteFreeNote" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخطة المجانية تضيف «صُنع باستخدام Plotwise». نسخة Pro تزيلها وتضيف شعارك."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The free plan adds “Made with Plotwise”. Pro removes it and adds your logo."
-          }
-        }
-      }
-    },
-    "quoteLogoPlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الشعار"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Logo"
-          }
-        }
-      }
-    },
-    "quoteTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عرض السعر"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quote"
+            "value" : "Recent"
           }
         }
       }
@@ -2823,6 +2466,40 @@
         }
       }
     },
+    "results" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "النتائج"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        }
+      }
+    },
+    "roof" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السطح"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roof"
+          }
+        }
+      }
+    },
     "save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2840,53 +2517,70 @@
         }
       }
     },
-    "searchSectionRecent" : {
+    "saving" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الأخيرة"
+            "value" : "جارٍ الحفظ…"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recent"
+            "value" : "Saving…"
           }
         }
       }
     },
-    "searchSectionResults" : {
+    "searchAnAddress" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النتائج"
+            "value" : "ابحث عن عنوان"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Results"
+            "value" : "Search an address"
           }
         }
       }
     },
-    "searchUseMyLocation" : {
+    "searchProjectsOrText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "استخدم موقعي"
+            "value" : "ابحث في المشاريع أو العناوين"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use my location"
+            "value" : "Search projects or addresses"
+          }
+        }
+      }
+    },
+    "seePro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اعرف المزيد عن Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See Pro"
           }
         }
       }
@@ -2908,261 +2602,6 @@
         }
       }
     },
-    "settingsCurrency" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "العملة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Currency"
-          }
-        }
-      }
-    },
-    "settingsDefaultWaste" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الهدر الافتراضي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Default waste"
-          }
-        }
-      }
-    },
-    "settingsEstimateNote" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملاحظة «تقدير، وليس مسحًا»"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Estimate, not a survey” note"
-          }
-        }
-      }
-    },
-    "settingsGetPro" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احصل على Pro"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Pro"
-          }
-        }
-      }
-    },
-    "settingsHelpFeedback" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المساعدة والملاحظات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Help and feedback"
-          }
-        }
-      }
-    },
-    "settingsIcloudSync" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المزامنة مع iCloud"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sync with iCloud"
-          }
-        }
-      }
-    },
-    "settingsNotSet" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غير محدد"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not set"
-          }
-        }
-      }
-    },
-    "settingsPlanUsage" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "استُخدمت %1$lld من %2$lld مشاريع"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld of %2$lld projects used"
-          }
-        }
-      }
-    },
-    "settingsPrivacyTerms" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الخصوصية والشروط"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy and terms"
-          }
-        }
-      }
-    },
-    "settingsSectionApp" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "التطبيق"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App"
-          }
-        }
-      }
-    },
-    "settingsSectionHelp" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المساعدة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Help"
-          }
-        }
-      }
-    },
-    "settingsSectionMeasurements" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "القياسات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Measurements"
-          }
-        }
-      }
-    },
-    "settingsSectionQuotes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "عروض الأسعار"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quotes"
-          }
-        }
-      }
-    },
-    "settingsUnits" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الوحدات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Units"
-          }
-        }
-      }
-    },
-    "settingsUnitsValue" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تلقائي · %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatic · %@"
-          }
-        }
-      }
-    },
     "sharePdf" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3176,6 +2615,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share PDF"
+          }
+        }
+      }
+    },
+    "sides" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأضلاع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sides"
+          }
+        }
+      }
+    },
+    "sideYard" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الفناء الجانبي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side yard"
+          }
+        }
+      }
+    },
+    "siteAddress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان الموقع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site address"
           }
         }
       }
@@ -3197,6 +2687,329 @@
         }
       }
     },
+    "sod" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نجيل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sod"
+          }
+        }
+      }
+    },
+    "sodEstimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تقدير النجيل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sod estimate"
+          }
+        }
+      }
+    },
+    "sqFt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قدم²"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sq ft"
+          }
+        }
+      }
+    },
+    "squareMeters" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "م²"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "m²"
+          }
+        }
+      }
+    },
+    "startDrawing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ الرسم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start drawing"
+          }
+        }
+      }
+    },
+    "startWhereYoureText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ابدأ من حيث تقف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start where you're standing"
+          }
+        }
+      }
+    },
+    "suggestions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اقتراحات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestions"
+          }
+        }
+      }
+    },
+    "syncWithIcloud" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزامنة مع iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync with iCloud"
+          }
+        }
+      }
+    },
+    "tapEachCornerText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على كل ركن. هذا كل شيء."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap each corner. That's it."
+          }
+        }
+      }
+    },
+    "tapTheFirstCornerToCloseText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الركن الأول للإغلاق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the first corner to close"
+          }
+        }
+      }
+    },
+    "tapTheFirstCornerToCloseTheShapeText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الركن الأول لإغلاق الشكل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the first corner to close the shape."
+          }
+        }
+      }
+    },
+    "tapTheMapText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اضغط على الخريطة لوضع أول ركن."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the map to place your first corner."
+          }
+        }
+      }
+    },
+    "terms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشروط"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms"
+          }
+        }
+      }
+    },
+    "thankYouForText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شكرًا لدعمك تطبيقًا مستقلًا. كل شيء مفتوح الآن، وإلى الأبد."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for backing an independent app. Everything is unlocked, for good."
+          }
+        }
+      }
+    },
+    "theAreaAndText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعود المساحة والتقدير عندما يتوقف تقاطع الأضلاع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The area and the estimate come back when the edges stop crossing."
+          }
+        }
+      }
+    },
+    "theAreaAppearsText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تظهر المساحة عند إغلاق الشكل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The area appears when the shape is closed."
+          }
+        }
+      }
+    },
+    "theFreePlanAddsText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطة المجانية تضيف «صُنع باستخدام Plotwise». نسخة Pro تزيلها وتضيف شعارك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free plan adds “Made with Plotwise”. Pro removes it and adds your logo."
+          }
+        }
+      }
+    },
+    "theFreePlanKeepsText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخطة المجانية تحتفظ بـ ٣ فقط."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free plan keeps 3."
+          }
+        }
+      }
+    },
+    "thisWeek" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هذا الأسبوع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This week"
+          }
+        }
+      }
+    },
     "total" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3210,6 +3023,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total"
+          }
+        }
+      }
+    },
+    "twoEdgesCrossText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ضلعان متقاطعان. اسحب ركنًا أحمر لإصلاح الشكل."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two edges cross. Drag a red corner to fix the shape."
           }
         }
       }
@@ -3231,58 +3061,347 @@
         }
       }
     },
-    "unitFeetOfFence" : {
+    "undoCorner" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قدم من السور"
+            "value" : "تراجع عن الركن"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ft of fence"
+            "value" : "Undo corner"
           }
         }
       }
     },
-    "unitSquareFeet" : {
+    "units" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قدم²"
+            "value" : "الوحدات"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "sq ft"
+            "value" : "Units"
           }
         }
       }
     },
-    "unitSquareMeters" : {
+    "unlimitedProjects" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "م²"
+            "value" : "مشاريع بلا حدود"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "m²"
+            "value" : "Unlimited projects"
           }
         }
       }
     },
-    "zoneDefaultName" : {
+    "unlockProFor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح Pro مقابل %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Pro for %@"
+          }
+        }
+      }
+    },
+    "useMyLocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم موقعي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use my location"
+          }
+        }
+      }
+    },
+    "waste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهدر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waste"
+          }
+        }
+      }
+    },
+    "websiteOptional" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموقع الإلكتروني (اختياري)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website (optional)"
+          }
+        }
+      }
+    },
+    "websitePlaceholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yourbusiness.com"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yourbusiness.com"
+          }
+        }
+      }
+    },
+    "whatYouCanText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ما يمكنك قياسه"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you can measure"
+          }
+        }
+      }
+    },
+    "wheresTheGround" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أين الأرض؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where's the ground?"
+          }
+        }
+      }
+    },
+    "whileDragging" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ أثناء السحب · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ while dragging · %2$@"
+          }
+        }
+      }
+    },
+    "whoIsThisText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لمن هذا العرض؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who is this quote for?"
+          }
+        }
+      }
+    },
+    "withWaste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@، مع %2$@ هدر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, with %2$@ waste"
+          }
+        }
+      }
+    },
+    "youCanChangeText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يمكنك تغيير ذلك في أي وقت من الإعدادات."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this any time in Settings."
+          }
+        }
+      }
+    },
+    "yourBusinessName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اسم نشاطك التجاري"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your business name"
+          }
+        }
+      }
+    },
+    "yourBusinessNamePlaceholder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[اسم نشاطك التجاري]"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "[Your business name]"
+          }
+        }
+      }
+    },
+    "yourePro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أنت الآن Pro"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're Pro"
+          }
+        }
+      }
+    },
+    "yourLogo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شعارك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your logo"
+          }
+        }
+      }
+    },
+    "yourPhoneNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رقم هاتفك"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your phone number"
+          }
+        }
+      }
+    },
+    "yourPricesSavedText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أسعارك محفوظة لكل مشروع. Plotwise لا يخمّنها أبدًا."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your prices, saved for every project. Plotwise never guesses them."
+          }
+        }
+      }
+    },
+    "zone" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -3299,24 +3418,7 @@
         }
       }
     },
-    "zoneNewBody" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لكل منطقة شكلها ومادتها وسعرها، ويجمعها عرض السعر كلها."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Each zone gets its own shape, material and price. The quote adds them all up."
-          }
-        }
-      }
-    },
-    "zoneNewNameLabel" : {
+    "zoneName" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -3333,155 +3435,53 @@
         }
       }
     },
-    "zoneNewStartDrawing" : {
+    "zonesAndCutOuts" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ابدأ الرسم"
+            "value" : "مناطق وأجزاء مقتطعة"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start drawing"
+            "value" : "Zones and cut-outs"
           }
         }
       }
     },
-    "zoneNewSuggestions" : {
+    "zonesInThisText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اقتراحات"
+            "value" : "المناطق في هذا العرض"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggestions"
+            "value" : "Zones in this quote"
           }
         }
       }
     },
-    "zoneNewTitle" : {
+    "zoomInCloseText" : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "منطقة جديدة"
+            "value" : "قرّب الخريطة للحصول على أدق الحواف."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New zone"
-          }
-        }
-      }
-    },
-    "zoneSuggestionBackyard" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الفناء الخلفي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Backyard"
-          }
-        }
-      }
-    },
-    "zoneSuggestionDriveway" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ممر السيارات"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Driveway"
-          }
-        }
-      }
-    },
-    "zoneSuggestionFrontYard" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الفناء الأمامي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Front yard"
-          }
-        }
-      }
-    },
-    "zoneSuggestionPatio" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الساحة"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Patio"
-          }
-        }
-      }
-    },
-    "zoneSuggestionRoof" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "السطح"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Roof"
-          }
-        }
-      }
-    },
-    "zoneSuggestionSideYard" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الفناء الجانبي"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Side yard"
+            "value" : "Zoom in close for the most exact edges."
           }
         }
       }

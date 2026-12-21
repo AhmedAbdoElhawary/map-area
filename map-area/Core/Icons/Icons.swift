@@ -33,6 +33,9 @@ final class Images {
     static let sySod = "leaf"
     static let syQuote = "doc.text"
     static let syQuoteReady = "doc"
+    /// ------------------ Images ---------------------------------
+    static let imgEmptyProjects = "emptyProjects"
+    
 }
 
 extension Image {
@@ -72,6 +75,10 @@ extension Image {
 
     static let quote = UImage(image: .quote)
     static let quoteReady = UImage(image: .quoteReady)
+    
+    /// ------------------ Images ---------------------------------
+    static let emptyProjects = UImage(image: .emptyProjects)
+
 }
 
  struct UImage: View{

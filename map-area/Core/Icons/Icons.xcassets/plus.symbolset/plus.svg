@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="3300" height="2200">
+ <g id="Notes"><rect width="3300" height="2200" style="fill:white"/><text id="template-version" x="3036" y="1933" style="text-anchor:end">Template v.3.0</text></g>
+ <g id="Guides">
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1399.352" x2="1399.352" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1513.448" x2="1513.448" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols"><g id="Regular-M"><path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary" d="M1463.168 1051.29L1463.168 1084.002L1495.88 1084.002C1499.619 1084.002 1502.648 1087.031 1502.648 1090.77C1502.648 1094.509 1499.619 1097.538 1495.88 1097.538L1463.168 1097.538L1463.168 1130.25L1463.133 1130.943C1462.786 1134.356 1459.905 1137.018 1456.4 1137.018C1452.661 1137.018 1449.632 1133.989 1449.632 1130.25L1449.632 1097.538L1416.92 1097.538L1416.227 1097.504C1412.814 1097.156 1410.152 1094.275 1410.152 1090.77C1410.152 1087.031 1413.181 1084.002 1416.92 1084.002L1449.632 1084.002L1449.632 1051.29L1449.666 1050.597C1450.014 1047.184 1452.895 1044.522 1456.4 1044.522C1460.139 1044.522 1463.168 1047.551 1463.168 1051.29Z"/></g></g>
+</svg>

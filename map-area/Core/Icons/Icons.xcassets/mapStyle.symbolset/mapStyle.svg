@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="3300" height="2200">
+ <g id="Notes"><rect width="3300" height="2200" style="fill:white"/><text id="template-version" x="3036" y="1933" style="text-anchor:end">Template v.3.0</text></g>
+ <g id="Guides">
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1389.2" x2="1389.2" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1523.6" x2="1523.6" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols"><g id="Regular-M"><path class="monochrome-0 multicolor-0:tintColor hierarchical-0:primary" d="M1408.381 1091.48L1456.4 1118.158L1504.419 1091.48L1504.938 1091.226C1507.565 1090.098 1510.672 1091.12 1512.09 1093.669C1513.6 1096.393 1512.62 1099.828 1509.901 1101.34L1459.141 1129.54L1458.818 1129.707C1457.18 1130.483 1455.255 1130.428 1453.659 1129.54L1402.899 1101.34C1400.18 1099.828 1399.199 1096.393 1400.71 1093.669C1402.222 1090.95 1405.657 1089.97 1408.381 1091.48ZM1459.141 1035.08L1509.901 1063.28L1510.229 1063.477C1511.823 1064.51 1512.8 1066.292 1512.8 1068.21C1512.8 1070.257 1511.689 1072.148 1509.901 1073.14L1459.141 1101.34L1458.818 1101.507C1457.18 1102.283 1455.255 1102.228 1453.659 1101.34L1402.899 1073.14C1401.111 1072.148 1400 1070.257 1400 1068.21C1400 1066.163 1401.111 1064.273 1402.899 1063.28L1453.659 1035.08C1455.362 1034.134 1457.438 1034.134 1459.141 1035.08ZM1417.254 1068.21L1456.4 1089.958L1495.546 1068.21L1456.4 1046.462Z"/></g></g>
+</svg>

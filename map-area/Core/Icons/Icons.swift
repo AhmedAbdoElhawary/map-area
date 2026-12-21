@@ -78,6 +78,7 @@ extension Image {
     
     /// ------------------ Images ---------------------------------
     static let emptyProjects = UImage(image: .emptyProjects)
+    static let cornerFill = UImage(image: .cornerFill)
 
 }
 

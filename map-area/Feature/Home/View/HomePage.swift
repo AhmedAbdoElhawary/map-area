@@ -14,7 +14,7 @@ enum AppTab: Hashable {
 }
 
 struct HomePage: View {
-    @State var selectedTab: AppTab = .projects
+    @State var selectedTab: AppTab = .map
 
     var body: some View {
         TabView(selection: $selectedTab) {

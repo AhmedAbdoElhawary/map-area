@@ -15,7 +15,7 @@ enum AppLanguage: String, CaseIterable {
 
     var title: LocalizedStringResource {
         switch self {
-        case .system: Strings.languageSystem
+        case .system: Strings.iphoneLanguage
         case .english: Strings.english
         case .arabic: Strings.arabic
         }

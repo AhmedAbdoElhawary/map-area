@@ -18,14 +18,24 @@ struct MapView: View {
                 /// normal line
                 ShadowLine(
                     coordinates: vm.corners,
-                    lineWidth: Stroke.boundaryx2
+                    lineWidth: Stroke.s2
                 )
+
+                if vm.isAreaClosed {
+                    ShadowLine(
+                        coordinates: vm.corners,
+                        lineWidth: Stroke.s6,
+                        dash: [Stroke.s1o5, Stroke.s4],
+                        withShadow: false,
+                    )
+                }
 
                 /// dash line
                 if let dash = vm.closingLine {
+
                     ShadowLine(
                         coordinates: [dash.first, dash.last],
-                        lineWidth: Stroke.markx1o5,
+                        lineWidth: Stroke.s1o5,
                         dash: [3, 3]
                     )
                 }
@@ -40,15 +50,19 @@ struct MapView: View {
 
                 ForEach(vm.corners.enumerated(), id: \.offset) { index, value in
                     Annotation("", coordinate: value) {
-                        let isLastOne = index == vm.corners.count - 1 && !vm.isAreaClosed
-                        
+                        let isLastOne =
+                            index == vm.corners.count - 1 && !vm.isAreaClosed
+
                         CornerPin(makeItGold: isLastOne)
                             .padding(5)
                             .overlay {
                                 /// alwayes white not affaicted with the theme
                                 if vm.allowClosingArea, index == 0 {
-                                    Circle().strokeBorder(.white, lineWidth: 2)
-                                }else if isLastOne {
+                                    Circle().strokeBorder(
+                                        .white,
+                                        lineWidth: Stroke.s2
+                                    )
+                                } else if isLastOne {
                                     Circle().fill(.vGold.opacity(0.3))
                                 }
 
@@ -74,19 +88,20 @@ private struct ShadowLine: MapContent {
     let coordinates: [CLLocationCoordinate2D]
     let lineWidth: CGFloat
     var dash: [CGFloat] = []
-
+    var withShadow: Bool = false
     var body: some MapContent {
-        ForEach([6, 4, 2] as [CGFloat], id: \.self) { spread in
-            MapPolyline(coordinates: coordinates)
-                .stroke(
-                    .gray.opacity(0.1),
-                    style: StrokeStyle(
-                        lineWidth: lineWidth + spread,
-                        dash: dash
+        if withShadow {
+            ForEach([6, 4, 2] as [CGFloat], id: \.self) { spread in
+                MapPolyline(coordinates: coordinates)
+                    .stroke(
+                        .gray.opacity(0.1),
+                        style: StrokeStyle(
+                            lineWidth: lineWidth + spread,
+                            dash: dash
+                        )
                     )
-                )
+            }
         }
-
         MapPolyline(coordinates: coordinates)
             .stroke(
                 .vMapLine,

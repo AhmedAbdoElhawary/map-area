@@ -16,6 +16,9 @@ final class MapViewModel {
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
+    /// corners on the screen
+    private(set) var points: [CGPoint] = []
+    private var grabOffset: CGSize?
 
     var isAreaClosed: Bool {
         guard corners.count > 2, let first = corners.first,
@@ -27,31 +30,15 @@ final class MapViewModel {
     }
 
     var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
-    /// the dash line between first and last
-    var closingLine:
-        (first: CLLocationCoordinate2D, last: CLLocationCoordinate2D)?
-    {
-        guard corners.count > 2, let first = corners.first,
-            let last = corners.last
-        else { return nil }
 
-        return (first, last)
+    func updatePoints(proxy: MapProxy) {
+        let newPoints = corners.compactMap { proxy.convert($0, to: .local) }
+        /// map can fail to convert for a frame, keep the old points or the area blinks
+        if newPoints.count == corners.count { points = newPoints }
     }
 
-    var lineLength:
-        [(coordinate: CLLocationCoordinate2D, metres: CLLocationDistance)]
-    {
-        return corners.dropLast()
-            .enumerated().map { index, value in
-
-                let start = corners[index]
-                let end = corners[index + 1]
-
-                return (
-                    start.midpoint(to: end),
-                    start.distance(to: end)
-                )
-            }
+    func length(from index: Int) -> CLLocationDistance {
+        corners[index].distance(to: corners[index + 1])
     }
 
     func addCorner(_ corner: CLLocationCoordinate2D) {
@@ -90,52 +77,49 @@ final class MapViewModel {
         )
     }
 
-    func highPriorityTap(tap: SpatialTapGesture.Value, proxy: MapProxy) {
-        if let firstCorner = isTappedOnFirstPin(tap: tap, proxy: proxy) {
-            return addCorner(firstCorner)
-        }
-
-        if isTappedOnAnyPin(tap: tap, proxy: proxy) { return }
-
-        if let point = proxy.convert(tap.location, from: .local) {
+    func tapMap(at location: CGPoint, proxy: MapProxy) {
+        if let point = proxy.convert(location, from: .local) {
             addCorner(point)
+            updatePoints(proxy: proxy)
         }
     }
 
-    private func isTappedOnAnyPin(tap: SpatialTapGesture.Value, proxy: MapProxy)
-        -> Bool
-    {
-        corners.contains { isTappedOnPin(corner: $0, tap: tap, proxy: proxy) }
+    func tapPin(at index: Int, proxy: MapProxy) {
+        guard index == 0, allowClosingArea else { return }
+        addCorner(corners[0])
+        updatePoints(proxy: proxy)
     }
 
-    private func isTappedOnPin(
-        corner: CLLocationCoordinate2D,
-        tap: SpatialTapGesture.Value,
-        proxy: MapProxy,
-    )
-        -> Bool
-    {
-        guard let pin = proxy.convert(corner, to: .local) else {
-            return false
+    func moveCorner(at index: Int, drag: DragGesture.Value, proxy: MapProxy) {
+        if grabOffset == nil, let pin = proxy.convert(corners[index], to: .global) {
+            grabOffset = CGSize(
+                width: pin.x - drag.location.x,
+                height: pin.y - drag.location.y
+            )
         }
 
-        return hypot(pin.x - tap.location.x, pin.y - tap.location.y) < Size
-            .tapx44 / 2
-    }
+        let offset = grabOffset ?? .zero
+        let location = CGPoint(
+            x: drag.location.x + offset.width,
+            y: drag.location.y + offset.height
+        )
 
-    private func isTappedOnFirstPin(
-        tap: SpatialTapGesture.Value,
-        proxy: MapProxy
-    )
-        -> CLLocationCoordinate2D?
-    {
-        guard corners.count > 2 else { return nil }
+        guard let point = proxy.convert(location, from: .global) else {
+            return
+        }
 
-        if isTappedOnPin(corner: corners[0], tap: tap, proxy: proxy) {
-            return corners[0]
+        /// closed area has the first corner twice, move both or it opens again
+        if isAreaClosed, index == 0 || index == corners.count - 1 {
+            corners[0] = point
+            corners[corners.count - 1] = point
         } else {
-            return nil
+            corners[index] = point
         }
+        updatePoints(proxy: proxy)
+    }
+
+    func endDrag() {
+        grabOffset = nil
     }
 }
 
@@ -144,13 +128,5 @@ extension CLLocationCoordinate2D {
         -> CLLocationDistance
     {
         MKMapPoint(self).distance(to: MKMapPoint(other))
-    }
-
-    fileprivate func midpoint(to other: CLLocationCoordinate2D)
-        -> CLLocationCoordinate2D
-    {
-        let a = MKMapPoint(self)
-        let b = MKMapPoint(other)
-        return MKMapPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2).coordinate
     }
 }

@@ -53,15 +53,13 @@ enum Size {
 }
 
 enum Stroke {
-    static let hairlinex1: CGFloat = 1
-    static let cutoutx1o5: CGFloat = 1.5
-    static let markx1o5: CGFloat = 1.5
-    static let tickWidthx1o5: CGFloat = 1.5
-    static let boundaryx2: CGFloat = 2
-    static let selectedx2: CGFloat = 2
-    static let stakex2o5: CGFloat = 2.5
-    static let tickLengthx9: CGFloat = 9
-    static let tickGapx9: CGFloat = 9
+    static let s1: CGFloat = 1
+    static let s1o5: CGFloat = 1.5
+    static let s2: CGFloat = 2
+    static let s2o5: CGFloat = 2.5
+    static let s4: CGFloat = 4
+    static let s6: CGFloat = 6
+    static let s9: CGFloat = 9
 }
 
 enum Opacity {

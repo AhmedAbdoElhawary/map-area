@@ -40,15 +40,19 @@ struct MapView: View {
 
                 ForEach(vm.corners.enumerated(), id: \.offset) { index, value in
                     Annotation("", coordinate: value) {
-                        if vm.allowClosingArea, index == 0 {
-                            CornerPin().padding(5)
-                                .overlay {
-                                    /// alwayes white not affaicted with the theme
+                        let isLastOne = index == vm.corners.count - 1 && !vm.isAreaClosed
+                        
+                        CornerPin(makeItGold: isLastOne)
+                            .padding(5)
+                            .overlay {
+                                /// alwayes white not affaicted with the theme
+                                if vm.allowClosingArea, index == 0 {
                                     Circle().strokeBorder(.white, lineWidth: 2)
+                                }else if isLastOne {
+                                    Circle().fill(.vGold.opacity(0.3))
                                 }
-                        } else {
-                            CornerPin()
-                        }
+
+                            }
 
                     }
 
@@ -93,9 +97,11 @@ private struct ShadowLine: MapContent {
 private struct CornerPin: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
-
+    var makeItGold: Bool = false
     var body: some View {
-        Image.cornerFill
+        Image.stake
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(.vStakeRing, makeItGold ? .vGold : .vStakeFill)
             .shadow(
                 color: .black.opacity(0.5),
                 radius: 5

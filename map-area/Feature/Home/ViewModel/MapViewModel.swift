@@ -18,6 +18,8 @@ final class MapViewModel {
     )
     /// corners on the screen
     private(set) var points: [CGPoint] = []
+    /// this for when tap on pin without it, it move directly the pin to your closer fingure tapped
+    /// means if the pin in 10 and you tap in 14 wil jump without any animation the pin to 14, so this makes the pin move with your fingure from the begin
     private var grabOffset: CGSize?
 
     var isAreaClosed: Bool {
@@ -91,7 +93,9 @@ final class MapViewModel {
     }
 
     func moveCorner(at index: Int, drag: DragGesture.Value, proxy: MapProxy) {
-        if grabOffset == nil, let pin = proxy.convert(corners[index], to: .global) {
+        if grabOffset == nil,
+            let pin = proxy.convert(corners[index], to: .global)
+        {
             grabOffset = CGSize(
                 width: pin.x - drag.location.x,
                 height: pin.y - drag.location.y

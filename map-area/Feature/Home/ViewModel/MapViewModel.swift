@@ -22,6 +22,9 @@ final class MapViewModel {
     /// means if the pin in 10 and you tap in 14 wil jump without any animation the pin to 14, so this makes the pin move with your fingure from the begin
     private var grabOffset: CGSize?
 
+    var pinThatHoldingIndex: Int?
+    var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
+
     var isAreaClosed: Bool {
         guard corners.count > 2, let first = corners.first,
             let last = corners.last
@@ -31,7 +34,11 @@ final class MapViewModel {
             && first.longitude == last.longitude
     }
 
-    var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
+    var highlightedIndex: Int? {
+        if let i = pinThatHoldingIndex { return i }
+        if isAreaClosed { return nil }
+        return points.count - 1
+    }
 
     func updatePoints(proxy: MapProxy) {
         let newPoints = corners.compactMap { proxy.convert($0, to: .local) }
@@ -96,6 +103,7 @@ final class MapViewModel {
         if grabOffset == nil,
             let pin = proxy.convert(corners[index], to: .global)
         {
+            pinThatHoldingIndex = index
             grabOffset = CGSize(
                 width: pin.x - drag.location.x,
                 height: pin.y - drag.location.y
@@ -124,6 +132,7 @@ final class MapViewModel {
 
     func endDrag() {
         grabOffset = nil
+        pinThatHoldingIndex = nil
     }
 }
 

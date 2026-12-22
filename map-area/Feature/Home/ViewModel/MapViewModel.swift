@@ -12,13 +12,13 @@ import SwiftUI
 @Observable
 final class MapViewModel {
     var showSheet = true
-    var corners: [CLLocationCoordinate2D] = []
+    private(set) var corners: [CLLocationCoordinate2D] = []
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
 
     /// the dash line between first and last
-    var firstLastDashes:
+    var closingLine:
         (first: CLLocationCoordinate2D, last: CLLocationCoordinate2D)?
     {
         guard corners.count > 2, let first = corners.first,

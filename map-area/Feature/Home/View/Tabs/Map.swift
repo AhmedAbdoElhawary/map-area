@@ -16,19 +16,15 @@ struct MapView: View {
         MapReader { proxy in
             Map(position: $vm.position) {
                 /// normal line
-                MapPolyline(coordinates: vm.corners)
-                    .stroke(.vMapLine, lineWidth: Stroke.boundaryx2)
+                ShadowLine(coordinates: vm.corners, lineWidth: Stroke.boundaryx2)
 
                 /// dash line
-                if let dash = vm.firstLastDashes {
-                    MapPolyline(coordinates: [dash.first, dash.last])
-                        .stroke(
-                            .vMapLine,
-                            style: StrokeStyle(
-                                lineWidth: Stroke.markx1o5,
-                                dash: [3, 3]
-                            )
-                        )
+                if let dash = vm.closingLine {
+                    ShadowLine(
+                        coordinates: [dash.first, dash.last],
+                        lineWidth: Stroke.markx1o5,
+                        dash: [3, 3]
+                    )
                 }
 
                 ForEach(Array(vm.lineLength.enumerated()), id: \.offset) {
@@ -55,12 +51,37 @@ struct MapView: View {
     }
 }
 
+private struct ShadowLine: MapContent {
+    let coordinates: [CLLocationCoordinate2D]
+    let lineWidth: CGFloat
+    var dash: [CGFloat] = []
+
+    var body: some MapContent {
+        ForEach([6, 4, 2] as [CGFloat], id: \.self) { spread in
+            MapPolyline(coordinates: coordinates)
+                .stroke(
+                    .gray.opacity(0.1),
+                    style: StrokeStyle(lineWidth: lineWidth + spread, dash: dash)
+                )
+        }
+
+        MapPolyline(coordinates: coordinates)
+            .stroke(
+                .vMapLine,
+                style: StrokeStyle(lineWidth: lineWidth, dash: dash)
+            )
+    }
+}
 private struct CornerPin: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
 
     var body: some View {
         Image.cornerFill
+            .shadow(
+                color: .black.opacity(0.5),
+                radius: 5)
+
             .scaleEffect(isShown || reduceMotion ? 1 : 0.3)
             .opacity(isShown ? 1 : 0)
             /// not onAppear, the first pin loads slow and skips the animation
@@ -75,6 +96,7 @@ private struct CornerPin: View {
             }
     }
 }
+
 
 private struct LengthTag: View {
     let meters: CLLocationDistance
@@ -95,6 +117,7 @@ private struct LengthTag: View {
         .padding(.horizontal, Gap.s6)
         .padding(.vertical, Gap.s4)
         .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
+        .shadow(radius: 5)
     }
 }
 

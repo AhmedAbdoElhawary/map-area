@@ -14,101 +14,146 @@ struct MapView: View {
 
     var body: some View {
         MapReader { proxy in
-            Map(position: $vm.position) {
-                /// normal line
-                ShadowLine(
-                    coordinates: vm.corners,
-                    lineWidth: Stroke.s2
+            Map(position: $vm.position)
+                .mapStyle(.standard(elevation: .realistic))
+                .onMapCameraChange(frequency: .continuous) { _ in
+                    vm.updatePoints(proxy: proxy)
+                }
+                .highPriorityGesture(
+                    SpatialTapGesture().onEnded { tap in
+                        vm.tapMap(at: tap.location, proxy: proxy)
+                    }
                 )
-
-                if vm.isAreaClosed {
-                    ShadowLine(
-                        coordinates: vm.corners,
-                        lineWidth: Stroke.s6,
-                        dash: [Stroke.s1o5, Stroke.s4],
-                        withShadow: false,
-                    )
+                /// not map content, the map redraws its lines late and they lag behind the pin
+                .overlay {
+                    AreaLayer(vm: vm, proxy: proxy)
                 }
-
-                /// dash line
-                if let dash = vm.closingLine {
-
-                    ShadowLine(
-                        coordinates: [dash.first, dash.last],
-                        lineWidth: Stroke.s1o5,
-                        dash: [3, 3]
-                    )
+                .task {
+                    await vm.moveToUserLocation()
                 }
-
-                ForEach(Array(vm.lineLength.enumerated()), id: \.offset) {
-                    _,
-                    side in
-                    Annotation("", coordinate: side.coordinate) {
-                        LengthTag(meters: side.metres)
-                    }
-                }
-
-                ForEach(vm.corners.enumerated(), id: \.offset) { index, value in
-                    Annotation("", coordinate: value) {
-                        let isLastOne =
-                            index == vm.corners.count - 1 && !vm.isAreaClosed
-
-                        CornerPin(makeItGold: isLastOne)
-                            .padding(5)
-                            .overlay {
-                                /// alwayes white not affaicted with the theme
-                                if vm.allowClosingArea, index == 0 {
-                                    Circle().strokeBorder(
-                                        .white,
-                                        lineWidth: Stroke.s2
-                                    )
-                                } else if isLastOne {
-                                    Circle().fill(.vGold.opacity(0.3))
-                                }
-
-                            }
-
-                    }
-
-                }
-            }
-            .highPriorityGesture(
-                SpatialTapGesture().onEnded { tap in
-                    vm.highPriorityTap(tap: tap, proxy: proxy)
-                }
-            )
-            .task {
-                await vm.moveToUserLocation()
-            }
         }
     }
 }
 
-private struct ShadowLine: MapContent {
-    let coordinates: [CLLocationCoordinate2D]
-    let lineWidth: CGFloat
-    var dash: [CGFloat] = []
-    var withShadow: Bool = false
-    var body: some MapContent {
-        if withShadow {
-            ForEach([6, 4, 2] as [CGFloat], id: \.self) { spread in
-                MapPolyline(coordinates: coordinates)
-                    .stroke(
-                        .gray.opacity(0.1),
+private struct AreaLayer: View {
+    let vm: MapViewModel
+    let proxy: MapProxy
+    @GestureState private var isFingerDown = false
+
+    var body: some View {
+        let points = vm.points
+
+        ZStack {
+            AreaLines(points: points, isClosed: vm.isAreaClosed)
+
+            ForEach(points.indices.dropLast(), id: \.self) { index in
+                LengthTag(meters: vm.length(from: index))
+                    .position(
+                        x: (points[index].x + points[index + 1].x) / 2,
+                        y: (points[index].y + points[index + 1].y) / 2
+                    )
+                    .allowsHitTesting(false)
+            }
+
+            ForEach(points.indices, id: \.self) { index in
+                let isLastOne = index == points.count - 1 && !vm.isAreaClosed
+
+                CornerPin(makeItGold: isLastOne)
+                    .padding(5)
+                    .overlay {
+                        if vm.allowClosingArea, index == 0 {
+                            Circle().strokeBorder(
+                                .white,
+                                lineWidth: Stroke.s2
+                            )
+                        } else if isLastOne {
+                            Circle().fill(.vGold.opacity(0.3))
+                        }
+                    }
+                    .frame(width: Size.tapx44, height: Size.tapx44)
+                    .contentShape(.circle)
+                    .onTapGesture { vm.tapPin(at: index, proxy: proxy) }
+                    .gesture(
+                        DragGesture(coordinateSpace: .global)
+                            .updating($isFingerDown) { _, state, _ in
+                                state = true
+                            }
+                            .onChanged { drag in
+                                vm.moveCorner(
+                                    at: index,
+                                    drag: drag,
+                                    proxy: proxy
+                                )
+                            }
+                    )
+                    .position(points[index])
+            }
+        }
+        .onChange(of: isFingerDown) { _, isDown in
+            if !isDown { vm.endDrag() }
+        }
+    }
+}
+
+private struct AreaLines: View {
+    let points: [CGPoint]
+    let isClosed: Bool
+
+    var body: some View {
+        Canvas { context, _ in
+            let line = Path { $0.addLines(points) }
+
+            if isClosed {
+                context.fill(line, with: .color(.vMapLine.opacity(0.3)))
+            }
+
+            /// shadow
+            for spread in [6, 4, 2] as [CGFloat] {
+                context.stroke(
+                    line,
+                    with: .color(.gray.opacity(0.1)),
+                    lineWidth: Stroke.s2 + spread
+                )
+            }
+            context.stroke(line, with: .color(.vMapLine), lineWidth: Stroke.s2)
+
+            if isClosed {
+                context.stroke(
+                    line,
+                    with: .color(.vMapLine),
+                    style: StrokeStyle(
+                        lineWidth: Stroke.s6,
+                        dash: [Stroke.s1o5, Stroke.s9]
+                    )
+                )
+                
+            } else if points.count > 2 {
+                let closingLine = Path {
+                    $0.addLines([points[0], points[points.count - 1]])
+                }
+
+                for spread in [6, 4, 2] as [CGFloat] {
+                    context.stroke(
+                        closingLine,
+                        with: .color(.gray.opacity(0.1)),
                         style: StrokeStyle(
-                            lineWidth: lineWidth + spread,
-                            dash: dash
+                            lineWidth: Stroke.s1o5 + spread,
+                            dash: [6, 6]
                         )
                     )
+                }
+                context.stroke(
+                    closingLine,
+                    with: .color(.vMapLine),
+                    style: StrokeStyle(lineWidth: Stroke.s1o5, dash: [6, 6])
+                )
             }
         }
-        MapPolyline(coordinates: coordinates)
-            .stroke(
-                .vMapLine,
-                style: StrokeStyle(lineWidth: lineWidth, dash: dash)
-            )
+        // if you remove it will not draw the pin
+        .allowsHitTesting(false)
     }
 }
+
 private struct CornerPin: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false

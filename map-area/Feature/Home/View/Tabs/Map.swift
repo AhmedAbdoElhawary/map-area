@@ -56,9 +56,9 @@ private struct AreaLayer: View {
             }
 
             ForEach(points.indices, id: \.self) { index in
-                let isLastOne = index == points.count - 1 && !vm.isAreaClosed
+                let highlighted = index == vm.highlightedIndex
 
-                CornerPin(makeItGold: isLastOne)
+                CornerPin(makeItGold: highlighted)
                     .padding(5)
                     .overlay {
                         if vm.allowClosingArea, index == 0 {
@@ -66,7 +66,7 @@ private struct AreaLayer: View {
                                 .white,
                                 lineWidth: Stroke.s2
                             )
-                        } else if isLastOne {
+                        } else if highlighted {
                             Circle().fill(.vGold.opacity(0.3))
                         }
                     }
@@ -161,6 +161,7 @@ private struct CornerPin: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isShown = false
     var makeItGold: Bool = false
+
     var body: some View {
         Image.stake
             .symbolRenderingMode(.palette)

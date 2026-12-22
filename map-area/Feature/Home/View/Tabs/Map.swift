@@ -10,81 +10,49 @@ import SwiftUI
 
 struct MapView: View {
     @State private var showSheet = true
-    @State private var corners: [CLLocationCoordinate2D] = []
-    @State private var position = startPosition(at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357))
-    
+    @State private var vm = MapViewModel()
+
     var body: some View {
         MapReader { proxy in
-            Map(position: $position) {
+            Map(position: $vm.position) {
                 /// normal line
-                MapPolyline(coordinates: corners)
+                MapPolyline(coordinates: vm.corners)
                     .stroke(.vMapLine, lineWidth: Stroke.boundaryx2)
 
                 /// dash line
-                if corners.count > 2, let first = corners.first, let last = corners.last {
-                    MapPolyline(coordinates: [last, first])
-                        .stroke(.vMapLine, style: StrokeStyle(lineWidth: Stroke.markx1o5, dash: [5, 5]))
+                if let dash = vm.firstLastDashes {
+                    MapPolyline(coordinates: [dash.first, dash.last])
+                        .stroke(
+                            .vMapLine,
+                            style: StrokeStyle(
+                                lineWidth: Stroke.markx1o5,
+                                dash: [3, 3]
+                            )
+                        )
                 }
-                
-                ForEach(corners.indices.dropLast(), id: \.self) { index in
-                    let start = corners[index], end = corners[index + 1]
 
-                    Annotation("", coordinate: start.midpoint(to: end)) {
-                        LengthTag(meters: start.distance(to: end))
+                ForEach(Array(vm.lineLength.enumerated()), id: \.offset) {
+                    _,
+                    side in
+                    Annotation("", coordinate: side.coordinate) {
+                        LengthTag(meters: side.metres)
                     }
                 }
-                
-                ForEach(corners.indices, id: \.self) { index in
-                    Annotation("", coordinate: corners[index]) {
-                        CornerPin()
-                    }
+
+                ForEach(vm.corners.enumerated(), id: \.offset) { _, value in
+                    Annotation("", coordinate: value) { CornerPin() }
                 }
             }
             .highPriorityGesture(
                 SpatialTapGesture().onEnded { tap in
-                    let isOnPin = corners.contains { corner in
-                        guard let pin = proxy.convert(corner, to: .local) else { return false }
-                        return hypot(pin.x - tap.location.x, pin.y - tap.location.y) < Size.tapx44 / 2
-                    }
-                    if isOnPin { return }
-
-                    if let point = proxy.convert(tap.location, from: .local) {
-                        corners.append(point)
-                    }
+                    vm.highPriorityTap(tap: tap, proxy: proxy)
                 }
             )
             .task {
-                await moveToUserLocation()
+                await vm.moveToUserLocation()
             }
         }
-     
-
     }
-
-    private func moveToUserLocation() async {
-        let session = CLServiceSession(authorization: .whenInUse)
-        defer { session.invalidate() }
-
-        do {
-            for try await update in CLLocationUpdate.liveUpdates() {
-                if update.authorizationDenied { return }
-                guard let location = update.location else { continue }
-
-                if !position.positionedByUser && corners.isEmpty {
-                    withAnimation {
-                        position = Self.startPosition(at: location.coordinate)
-                    }
-                }
-                return
-            }
-        } catch {}
-    }
-
-    private static func startPosition(at center: CLLocationCoordinate2D) -> MapCameraPosition {
-        .region(MKCoordinateRegion(center: center, latitudinalMeters: 500, longitudinalMeters: 500))
-    }
-
-    
 }
 
 private struct CornerPin: View {
@@ -99,7 +67,9 @@ private struct CornerPin: View {
             /// map ignores withAnimation on new annotations, so the pin animates itself
 
             .task {
-                withAnimation(Motion.resolved(Motion.lift, reduce: reduceMotion)) {
+                withAnimation(
+                    Motion.resolved(Motion.lift, reduce: reduceMotion)
+                ) {
                     isShown = true
                 }
             }
@@ -111,8 +81,14 @@ private struct LengthTag: View {
 
     var body: some View {
         Text(
-            Measurement(value: meters, unit: UnitLength.meters).converted(to: .feet),
-            format: .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1)))
+            Measurement(value: meters, unit: UnitLength.meters).converted(
+                to: .feet
+            ),
+            format: .measurement(
+                width: .abbreviated,
+                usage: .asProvided,
+                numberFormatStyle: .number.precision(.fractionLength(1))
+            )
         )
         .mapTag()
         .textCase(.uppercase)
@@ -205,16 +181,5 @@ struct AreaUnitPicker: View {
         .pickerStyle(.segmented)
         .controlSize(.large)
         .frame(width: 140)
-    }
-}
-
-private extension CLLocationCoordinate2D {
-    func distance(to other: CLLocationCoordinate2D) -> CLLocationDistance {
-        MKMapPoint(self).distance(to: MKMapPoint(other))
-    }
-
-    func midpoint(to other: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
-        let a = MKMapPoint(self), b = MKMapPoint(other)
-        return MKMapPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2).coordinate
     }
 }

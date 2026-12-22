@@ -73,18 +73,21 @@ private struct AreaLayer: View {
                     .frame(width: Size.tapx44, height: Size.tapx44)
                     .contentShape(.circle)
                     .onTapGesture { vm.tapPin(at: index, proxy: proxy) }
-                    .gesture(
-                        DragGesture(coordinateSpace: .global)
-                            .updating($isFingerDown) { _, state, _ in
-                                state = true
-                            }
-                            .onChanged { drag in
-                                vm.moveCorner(
-                                    at: index,
-                                    drag: drag,
-                                    proxy: proxy
-                                )
-                            }
+                    .simultaneousGesture(
+                        DragGesture(
+                            minimumDistance: 0,
+                            coordinateSpace: .global
+                        )
+                        .updating($isFingerDown) { _, state, _ in
+                            state = true
+                        }
+                        .onChanged { drag in
+                            vm.moveCorner(
+                                at: index,
+                                drag: drag,
+                                proxy: proxy
+                            )
+                        }
                     )
                     .position(points[index])
             }
@@ -126,7 +129,7 @@ private struct AreaLines: View {
                         dash: [Stroke.s1o5, Stroke.s9]
                     )
                 )
-                
+
             } else if points.count > 2 {
                 let closingLine = Path {
                     $0.addLines([points[0], points[points.count - 1]])

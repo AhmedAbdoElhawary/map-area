@@ -43,6 +43,7 @@ enum Strings {
     static func cutOut(zone: String, number: Int) -> LocalizedStringResource {
         LocalizedStringResource("cutOut", defaultValue: "\(zone) · Cut-out \(number)")
     }
+    static let cutOutEdgesCrossText = LocalizedStringResource("cutOutEdgesCrossText", defaultValue: "Cut-out edges cross. Move or undo a corner.")
     static let cutOuts = LocalizedStringResource("cutOuts", defaultValue: "Cut-outs")
     static let cutOutTapItsText = LocalizedStringResource("cutOutTapItsText", defaultValue: "Cut-out: tap its first corner to close")
     static let defaultWaste = LocalizedStringResource("defaultWaste", defaultValue: "Default waste")
@@ -82,6 +83,7 @@ enum Strings {
     static let inTheQuote = LocalizedStringResource("inTheQuote", defaultValue: "In the quote")
     static let iphoneLanguage = LocalizedStringResource("iphoneLanguage", defaultValue: "iPhone language")
     static let item = LocalizedStringResource("item", defaultValue: "Item")
+    static let keepCutOutInsideText = LocalizedStringResource("keepCutOutInsideText", defaultValue: "Keep the cut-out inside the shape")
     static let language = LocalizedStringResource("language", defaultValue: "Language")
     static let lawns = LocalizedStringResource("lawns", defaultValue: "Lawns")
     static let liftYourFingerText = LocalizedStringResource("liftYourFingerText", defaultValue: "Lift your finger to place it")

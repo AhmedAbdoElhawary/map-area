@@ -530,6 +530,23 @@
         }
       }
     },
+    "cutOutEdgesCrossText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضلاع الجزء المقتطع متقاطعة. حرّك ركنًا أو تراجع عنه."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut-out edges cross. Move or undo a corner."
+          }
+        }
+      }
+    },
     "cutOuts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1087,6 +1104,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item"
+          }
+        }
+      }
+    },
+    "keepCutOutInsideText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أبقِ الجزء المقتطع داخل الشكل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the cut-out inside the shape"
           }
         }
       }

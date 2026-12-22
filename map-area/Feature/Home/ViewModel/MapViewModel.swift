@@ -16,6 +16,7 @@ final class MapViewModel {
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
+    var camera: MapCamera?
     /// corners on the screen
     private(set) var points: [CGPoint] = []
     /// this for when tap on pin without it, it move directly the pin to your closer fingure tapped

@@ -50,6 +50,7 @@ enum Size {
     static let rowLargex60: CGFloat = 60
     static let tabbarx60: CGFloat = 60
     static let thumbx72: CGFloat = 72
+    static let magnifierx88: CGFloat = 88
 }
 
 enum Stroke {

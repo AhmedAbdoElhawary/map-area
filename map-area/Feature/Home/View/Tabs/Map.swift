@@ -16,7 +16,10 @@ struct MapView: View {
         MapReader { proxy in
             Map(position: $vm.position) {
                 /// normal line
-                ShadowLine(coordinates: vm.corners, lineWidth: Stroke.boundaryx2)
+                ShadowLine(
+                    coordinates: vm.corners,
+                    lineWidth: Stroke.boundaryx2
+                )
 
                 /// dash line
                 if let dash = vm.closingLine {
@@ -35,8 +38,20 @@ struct MapView: View {
                     }
                 }
 
-                ForEach(vm.corners.enumerated(), id: \.offset) { _, value in
-                    Annotation("", coordinate: value) { CornerPin() }
+                ForEach(vm.corners.enumerated(), id: \.offset) { index, value in
+                    Annotation("", coordinate: value) {
+                        if vm.allowClosingArea, index == 0 {
+                            CornerPin().padding(5)
+                                .overlay {
+                                    /// alwayes white not affaicted with the theme
+                                    Circle().strokeBorder(.white, lineWidth: 2)
+                                }
+                        } else {
+                            CornerPin()
+                        }
+
+                    }
+
                 }
             }
             .highPriorityGesture(
@@ -61,7 +76,10 @@ private struct ShadowLine: MapContent {
             MapPolyline(coordinates: coordinates)
                 .stroke(
                     .gray.opacity(0.1),
-                    style: StrokeStyle(lineWidth: lineWidth + spread, dash: dash)
+                    style: StrokeStyle(
+                        lineWidth: lineWidth + spread,
+                        dash: dash
+                    )
                 )
         }
 
@@ -80,7 +98,8 @@ private struct CornerPin: View {
         Image.cornerFill
             .shadow(
                 color: .black.opacity(0.5),
-                radius: 5)
+                radius: 5
+            )
 
             .scaleEffect(isShown || reduceMotion ? 1 : 0.3)
             .opacity(isShown ? 1 : 0)
@@ -96,7 +115,6 @@ private struct CornerPin: View {
             }
     }
 }
-
 
 private struct LengthTag: View {
     let meters: CLLocationDistance

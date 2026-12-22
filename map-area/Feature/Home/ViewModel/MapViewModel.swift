@@ -17,6 +17,16 @@ final class MapViewModel {
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
 
+    var isAreaClosed: Bool {
+        guard corners.count > 2, let first = corners.first,
+            let last = corners.last
+        else { return false }
+
+        return first.latitude == last.latitude
+            && first.longitude == last.longitude
+    }
+
+    var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
     /// the dash line between first and last
     var closingLine:
         (first: CLLocationCoordinate2D, last: CLLocationCoordinate2D)?
@@ -42,6 +52,11 @@ final class MapViewModel {
                     start.distance(to: end)
                 )
             }
+    }
+
+    func addCorner(_ corner: CLLocationCoordinate2D) {
+        if isAreaClosed { return }
+        corners.append(corner)
     }
 
     func moveToUserLocation() async {
@@ -76,22 +91,52 @@ final class MapViewModel {
     }
 
     func highPriorityTap(tap: SpatialTapGesture.Value, proxy: MapProxy) {
-        let isOnPin = corners.contains { corner in
-            guard let pin = proxy.convert(corner, to: .local) else {
-                return false
-            }
-
-            return hypot(pin.x - tap.location.x, pin.y - tap.location.y) < Size
-                .tapx44 / 2
+        if let firstCorner = isTappedOnFirstPin(tap: tap, proxy: proxy) {
+            return addCorner(firstCorner)
         }
 
-        if isOnPin { return }
+        if isTappedOnAnyPin(tap: tap, proxy: proxy) { return }
 
         if let point = proxy.convert(tap.location, from: .local) {
-            corners.append(point)
+            addCorner(point)
         }
     }
 
+    private func isTappedOnAnyPin(tap: SpatialTapGesture.Value, proxy: MapProxy)
+        -> Bool
+    {
+        corners.contains { isTappedOnPin(corner: $0, tap: tap, proxy: proxy) }
+    }
+
+    private func isTappedOnPin(
+        corner: CLLocationCoordinate2D,
+        tap: SpatialTapGesture.Value,
+        proxy: MapProxy,
+    )
+        -> Bool
+    {
+        guard let pin = proxy.convert(corner, to: .local) else {
+            return false
+        }
+
+        return hypot(pin.x - tap.location.x, pin.y - tap.location.y) < Size
+            .tapx44 / 2
+    }
+
+    private func isTappedOnFirstPin(
+        tap: SpatialTapGesture.Value,
+        proxy: MapProxy
+    )
+        -> CLLocationCoordinate2D?
+    {
+        guard corners.count > 2 else { return nil }
+
+        if isTappedOnPin(corner: corners[0], tap: tap, proxy: proxy) {
+            return corners[0]
+        } else {
+            return nil
+        }
+    }
 }
 
 extension CLLocationCoordinate2D {

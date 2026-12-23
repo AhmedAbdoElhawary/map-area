@@ -12,8 +12,8 @@ struct SearchBar: View {
     let vm: MapViewModel
     let isShown: Bool
     @FocusState.Binding var isSearching: Bool
+    @Binding var text: String
     @State private var search = PlaceSearch()
-    @State private var text = ""
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -51,10 +51,9 @@ struct SearchBar: View {
                     if let first = search.places.first { open(first) }
                 }
 
-                if isSearching || !text.isEmpty {
+                if !text.isEmpty {
                     Button {
                         text = ""
-                        isSearching = false
                     } label: {
                         UImage(image: .clear, size: Size.iconSmallx18)
                             .foregroundStyle(.vInkMuted)
@@ -62,7 +61,7 @@ struct SearchBar: View {
                             .contentShape(.circle)
                     }
                     .buttonStyle(PressStyle())
-                    .accessibilityLabel(Text(Strings.cancel))
+                    .accessibilityLabel(Text(Strings.clearSearch))
                     .padding(.trailing, -Gap.s12)
                 }
             }

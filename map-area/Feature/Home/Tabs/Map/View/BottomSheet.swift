@@ -12,8 +12,9 @@ struct MapSheet: ViewModifier {
     let vm: MapViewModel
     let proxy: MapProxy
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var sheetHeight: CGFloat = 130
+    @State private var sheetHeight: CGFloat = 270
     @State private var mapHeight: CGFloat = 0
+    @State private var safeBottom: CGFloat = 0
 
     func body(content: Content) -> some View {
         let isShown = !vm.isEmpty
@@ -36,9 +37,17 @@ struct MapSheet: ViewModifier {
             } action: {
                 mapHeight = $0
             }
+            .onGeometryChange(for: CGFloat.self) {
+                $0.safeAreaInsets.bottom
+            } action: {
+                safeBottom = $0
+            }
+            .onChange(of: safeBottom + bottom) { old, new in
+                vm.keepMapStill(insetChange: new - old, proxy: proxy)
+            }
             .onChange(of: isShown) {
                 /// the first pin can be under the sheet when it opens
-                if let pin = vm.points.first, pin.y > mapHeight - 200 {
+                if let pin = vm.points.first, pin.y > mapHeight - sheetHeight - 70 {
                     /// after the padding, or the map jumps and doesn't fly
                     Task { vm.centerShape() }
                 }

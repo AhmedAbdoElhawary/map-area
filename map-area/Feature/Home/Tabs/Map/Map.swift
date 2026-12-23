@@ -36,10 +36,14 @@ struct MapView: View {
                     /// arabic flips .position, and the pins go far from the lines
                     .environment(\.layoutDirection, .leftToRight)
                 }
+                .overlay(alignment: .top) {
+                    TopBar(isDrawing: !vm.drawing.shapes[0].isEmpty)
+                        .padding(.horizontal, Gap.s16)
+                }
                 .overlay(alignment: .topTrailing) {
                     ToolActions(vm: vm, proxy: proxy)
                         .padding(.top, 142)
-                        .padding(.trailing, Gap.s12)
+                        .padding(.trailing, Gap.s16)
                 }
                 .overlay(alignment: .topLeading) {
                     MapHint(vm: vm)

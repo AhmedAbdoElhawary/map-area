@@ -16,11 +16,7 @@ struct MapView: View {
     var body: some View {
         MapReader { proxy in
             Map(position: $vm.position) { UserAnnotation() }
-                .mapStyle(
-                    vm.isSatellite
-                        ? .hybrid(elevation: .realistic)
-                        : .standard(elevation: .realistic)
-                )
+                .mapStyle(vm.mapStyle)
                 .onMapCameraChange(frequency: .continuous) { context in
                     vm.camera = context.camera
                     vm.visibleRect = context.rect

@@ -86,11 +86,11 @@ struct AreaLayerMap: View {
 
 private struct LengthTag: View {
     let meters: CLLocationDistance
-    @AppStorage("areaUnit") private var unit = AreaUnit.sqFt
+    @AppStorage("units") private var units = UnitSystem.automatic
 
     var body: some View {
-        Text(unit.length(meters), digits: 1)
-            .id(unit)
+        Text(units.length(meters), digits: 1)
+            .id(units)
             .mapTag()
             .textCase(.uppercase)
             .padding(.horizontal, Gap.s6)
@@ -102,11 +102,11 @@ private struct LengthTag: View {
 
 private struct CutOutTag: View {
     let meters: Double
-    @AppStorage("areaUnit") private var unit = AreaUnit.sqFt
+    @AppStorage("units") private var units = UnitSystem.automatic
 
     var body: some View {
-        Text(unit.area(meters), digits: 1)
-            .id(unit)
+        Text(units.area(meters), digits: 1)
+            .id(units)
             .mapTag()
             .padding(.horizontal, Gap.s6)
             .padding(.vertical, Gap.s4)

@@ -19,7 +19,6 @@ struct Drawing {
 
 @Observable
 final class MapViewModel {
-    var showSheet = true
     private(set) var drawing = Drawing()
     private var history: [Drawing] = []
     var message: LocalizedStringResource?
@@ -29,6 +28,7 @@ final class MapViewModel {
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
+
     var visibleRect: MKMapRect?
     var camera: MapCamera?
     /// this for when tap on pin without it, it move directly the pin to your closer fingure tapped
@@ -45,6 +45,7 @@ final class MapViewModel {
     }
     var points: [CGPoint] { drawing.points[current] }
 
+    var isEmpty: Bool { drawing.shapes[0].isEmpty }
     var canUndo: Bool { !history.isEmpty && pinThatHoldingIndex == nil }
     var canCut: Bool { drawing.isCutting || (isAreaClosed && warning == nil) }
     var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
@@ -78,7 +79,7 @@ final class MapViewModel {
         corners[index].distance(to: corners[index + 1])
     }
 
-    func addCorner(_ corner: CLLocationCoordinate2D) {
+    private func addCorner(_ corner: CLLocationCoordinate2D) {
         if isAreaClosed { return }
         remember()
         corners.append(corner)
@@ -187,6 +188,7 @@ final class MapViewModel {
 
     func tapPin(at index: Int, proxy: MapProxy) {
         guard index == 0, allowClosingArea else { return }
+        centerShape()
         addCorner(corners[0])
         updatePoints(proxy: proxy)
 
@@ -292,11 +294,20 @@ extension MapViewModel {
 extension MapViewModel {
     /// square meters, without the cut-outs
     var area: Double? {
-        guard !drawing.isCutting, isAreaClosed, warning == nil else {
+        guard drawing.isCutting || isAreaClosed, warning == nil else {
             return nil
         }
-        let areas = drawing.shapes.map(squareMeters)
-        return areas[0] - areas.dropFirst().reduce(0, +)
+        return squareMeters(drawing.shapes[0]) - cutOutsArea
+    }
+
+    var cutOutsArea: Double {
+        closedCutOuts.map(cutOutArea).reduce(0, +)
+    }
+
+    var perimeter: CLLocationDistance {
+        zip(drawing.shapes[0], drawing.shapes[0].dropFirst())
+            .map { $0.distance(to: $1) }
+            .reduce(0, +)
     }
 
     /// the last one is still open while cutting

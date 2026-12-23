@@ -24,6 +24,8 @@ final class MapViewModel {
     private var history: [Drawing] = []
     var message: LocalizedStringResource?
     var isLocationAlertShown = false
+    var isSatellite = false
+    
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
@@ -106,6 +108,13 @@ final class MapViewModel {
                 )
             )
         }
+    }
+    
+    func move(to place: MKLocalSearchCompletion) async {
+        let search = MKLocalSearch(request: .init(completion: place))
+        guard let response = try? await search.start() else { return }
+
+        withAnimation { position = .region(response.boundingRegion) }
     }
     
     func centerShape() {
@@ -248,6 +257,11 @@ extension MapViewModel {
         updatePoints(proxy: proxy)
     }
 
+    func closeProject() {
+        remember()
+        drawing = Drawing()
+    }
+    
     func startCut() {
         remember()
         drawing.shapes.append([])

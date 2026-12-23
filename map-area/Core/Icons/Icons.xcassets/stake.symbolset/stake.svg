@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="3300" height="2200">
+ <style>.monochrome-0 {fill:#000000;opacity:0.0}
+.monochrome-1 {fill:#000000}</style>
+ <g id="Notes"><rect width="3300" height="2200" style="fill:white"/><text id="template-version" x="3036" y="1933" style="text-anchor:end">Template v.4.0</text></g>
+ <g id="Guides">
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;stroke-width:0.5" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1394.84" x2="1394.84" y1="1030" y2="1150"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5" x1="1517.96" x2="1517.96" y1="1030" y2="1150"/>
+ </g>
+ <g id="Symbols"><g id="Regular-M"><path class="monochrome-0 multicolor-0:tintColor hierarchical-0:secondary" d="M1456.4 1045.65L1501.52 1090.77L1456.4 1135.89L1411.28 1090.77Z"/><path class="monochrome-1 multicolor-1:tintColor hierarchical-1:primary" d="M1460.388 1041.662L1505.508 1086.782C1507.711 1088.984 1507.711 1092.556 1505.508 1094.758L1460.388 1139.878C1458.186 1142.081 1454.614 1142.081 1452.413 1139.878L1407.293 1094.758C1405.09 1092.556 1405.09 1088.984 1407.293 1086.782L1452.413 1041.662C1454.614 1039.459 1458.186 1039.459 1460.388 1041.662ZM1419.256 1090.77L1456.4 1127.913L1493.544 1090.77L1456.4 1053.627ZM1465.42 1090.77C1465.42 1095.75 1461.38 1099.79 1456.4 1099.79C1451.42 1099.79 1447.38 1095.75 1447.38 1090.77C1447.38 1085.79 1451.42 1081.75 1456.4 1081.75C1461.38 1081.75 1465.42 1085.79 1465.42 1090.77Z"/></g></g>
+</svg>

@@ -67,6 +67,7 @@ extension Image {
     static let address = UImage(image: .address)
 
     static let corner = UImage(image: .corner)
+    static let stake = UImage(image: .stake, size: 22)
     static let cutout = UImage(image: .cutout)
     static let sod = UImage(image: .sod)
     static let mulch = UImage(image: .mulch)
@@ -78,6 +79,7 @@ extension Image {
     
     /// ------------------ Images ---------------------------------
     static let emptyProjects = UImage(image: .emptyProjects)
+    static let cornerFill = UImage(image: .cornerFill)
 
 }
 

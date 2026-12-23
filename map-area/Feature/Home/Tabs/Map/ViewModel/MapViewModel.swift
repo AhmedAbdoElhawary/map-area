@@ -1,0 +1,370 @@
+//
+//  MapViewModel.swift
+//  map-area
+//
+//  Created by ahmed elhawary on 22/12/2026.
+//
+
+import MapKit
+import Observation
+import SwiftUI
+
+struct Drawing {
+    /// first one is the area, the rest are cut-outs
+    var shapes: [[CLLocationCoordinate2D]] = [[]]
+    /// shapes on the screen
+    var points: [[CGPoint]] = [[]]
+    var isCutting = false
+}
+
+@Observable
+final class MapViewModel {
+    var showSheet = true
+    private(set) var drawing = Drawing()
+    private var history: [Drawing] = []
+    var message: LocalizedStringResource?
+    var isLocationAlertShown = false
+    var position = startPosition(
+        at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
+    )
+    var visibleRect: MKMapRect?
+    var camera: MapCamera?
+    /// this for when tap on pin without it, it move directly the pin to your closer fingure tapped
+    /// means if the pin in 10 and you tap in 14 wil jump without any animation the pin to 14, so this makes the pin move with your fingure from the begin
+    private var grabOffset: CGSize?
+    private var isDragging = false
+
+    var pinThatHoldingIndex: Int?
+    /// the shape we draw now, a cut-out is always the last one
+    private var current: Int { drawing.isCutting ? drawing.shapes.count - 1 : 0 }
+    private(set) var corners: [CLLocationCoordinate2D] {
+        get { drawing.shapes[current] }
+        set { drawing.shapes[current] = newValue }
+    }
+    var points: [CGPoint] { drawing.points[current] }
+
+    var canUndo: Bool { !history.isEmpty && pinThatHoldingIndex == nil }
+    var canCut: Bool { drawing.isCutting || (isAreaClosed && warning == nil) }
+    var allowClosingArea: Bool { !isAreaClosed && corners.count > 2 }
+
+    var isAreaClosed: Bool {
+        guard corners.count > 2, let first = corners.first,
+            let last = corners.last
+        else { return false }
+
+        return first.latitude == last.latitude
+            && first.longitude == last.longitude
+    }
+
+    var highlightedIndex: Int? {
+        if let i = pinThatHoldingIndex { return i }
+        if isAreaClosed { return nil }
+        return points.count - 1
+    }
+
+    func updatePoints(proxy: MapProxy) {
+        let newPoints = drawing.shapes.map { shape in
+            shape.compactMap { proxy.convert($0, to: .local) }
+        }
+        /// map can fail to convert for a frame, keep the old points or the area blinks
+        if newPoints.map(\.count) == drawing.shapes.map(\.count) {
+            drawing.points = newPoints
+        }
+    }
+
+    func length(from index: Int) -> CLLocationDistance {
+        corners[index].distance(to: corners[index + 1])
+    }
+
+    func addCorner(_ corner: CLLocationCoordinate2D) {
+        if isAreaClosed { return }
+        remember()
+        corners.append(corner)
+    }
+
+    func moveToUserLocation() async {
+        guard let location = await userLocation(),
+            !position.positionedByUser, corners.isEmpty
+        else { return }
+
+        withAnimation { position = Self.startPosition(at: location) }
+    }
+
+    func tapLocate() async {
+        guard let location = await userLocation() else {
+            isLocationAlertShown =
+                CLLocationManager().authorizationStatus == .denied
+            return
+        }
+
+        withAnimation {
+            position = .camera(
+                MapCamera(
+                    centerCoordinate: location,
+                    /// min, so it never zooms out
+                    distance: min(camera?.distance ?? 300, 300)
+                )
+            )
+        }
+    }
+    
+    func centerShape() {
+        let corners = drawing.shapes[0]
+        guard !corners.isEmpty, let camera, let visibleRect else { return }
+    
+        let shape = MKPolygon(coordinates: corners, count: corners.count)
+            .boundingMapRect
+        let part = max(
+            shape.width / visibleRect.width,
+            shape.height / visibleRect.height
+        )
+    
+        withAnimation {
+            /// good size already, or one corner that has no size, so keep the zoom
+            if part == 0 || (0.15...0.8).contains(part) {
+                position = .camera(
+                    MapCamera(
+                        centerCoordinate: MKMapPoint(x: shape.midX, y: shape.midY)
+                            .coordinate,
+                        distance: camera.distance,
+                        heading: camera.heading,
+                        pitch: camera.pitch
+                    )
+                )
+            } else {
+                position = .rect(
+                    shape.insetBy(dx: -shape.width / 3, dy: -shape.height / 3)
+                )
+            }
+        }
+    }
+    
+    private func userLocation() async -> CLLocationCoordinate2D? {
+        let session = CLServiceSession(authorization: .whenInUse)
+        defer { session.invalidate() }
+
+        do {
+            /// prefix, or it loops forever when there is no location
+            for try await update in CLLocationUpdate.liveUpdates().prefix(20) {
+                if update.authorizationDenied { return nil }
+                if let location = update.location { return location.coordinate }
+            }
+        } catch {}
+        return nil
+    }
+
+    private static func startPosition(at center: CLLocationCoordinate2D)
+        -> MapCameraPosition
+    {
+        .region(
+            MKCoordinateRegion(
+                center: center,
+                latitudinalMeters: 500,
+                longitudinalMeters: 500
+            )
+        )
+    }
+
+    func tapMap(at location: CGPoint, proxy: MapProxy) {
+        if drawing.isCutting, !canCutHere(location) {
+            message = Strings.keepCutOutInsideText
+            return
+        }
+        if let point = proxy.convert(location, from: .local) {
+            addCorner(point)
+            updatePoints(proxy: proxy)
+        }
+    }
+
+    func tapPin(at index: Int, proxy: MapProxy) {
+        guard index == 0, allowClosingArea else { return }
+        addCorner(corners[0])
+        updatePoints(proxy: proxy)
+
+        guard drawing.isCutting else { return }
+        if warning == nil {
+            drawing.isCutting = false
+        } else {
+            message =
+                crossedPoints.isEmpty
+                ? Strings.keepCutOutInsideText : Strings.cutOutEdgesCrossText
+            undo(proxy: proxy)
+        }
+    }
+
+    func moveCorner(at index: Int, drag: DragGesture.Value, proxy: MapProxy) {
+        if grabOffset == nil,
+            let pin = proxy.convert(corners[index], to: .global)
+        {
+            pinThatHoldingIndex = index
+            grabOffset = CGSize(
+                width: pin.x - drag.location.x,
+                height: pin.y - drag.location.y
+            )
+        }
+
+        /// a tap is not a drag, or undo gets a step that changed nothing
+        if !isDragging {
+            let moved = hypot(drag.translation.width, drag.translation.height)
+            guard moved > 4 else { return }
+            isDragging = true
+            remember()
+        }
+
+        let offset = grabOffset ?? .zero
+        let location = CGPoint(
+            x: drag.location.x + offset.width,
+            y: drag.location.y + offset.height
+        )
+
+        guard let point = proxy.convert(location, from: .global) else {
+            return
+        }
+
+        /// closed area has the first corner twice, move both or it opens again
+        if isAreaClosed, index == 0 || index == corners.count - 1 {
+            corners[0] = point
+            corners[corners.count - 1] = point
+        } else {
+            corners[index] = point
+        }
+        updatePoints(proxy: proxy)
+    }
+
+    func endDrag() {
+        grabOffset = nil
+        isDragging = false
+        pinThatHoldingIndex = nil
+    }
+}
+
+// MARK: - Undo and cut-outs
+extension MapViewModel {
+    private func remember() { history.append(drawing) }
+
+    func undo(proxy: MapProxy) {
+        guard let last = history.popLast() else { return }
+        drawing = last
+        updatePoints(proxy: proxy)
+    }
+
+    func startCut() {
+        remember()
+        drawing.shapes.append([])
+        drawing.points.append([])
+        drawing.isCutting = true
+    }
+
+    func cancelCut() {
+        guard drawing.isCutting else { return }
+        remember()
+        drawing.shapes.removeLast()
+        drawing.points.removeLast()
+        drawing.isCutting = false
+    }
+
+    private func canCutHere(_ location: CGPoint) -> Bool {
+        let cutOuts = drawing.points.dropFirst().dropLast()
+        return isInside(location, drawing.points[0])
+            && !cutOuts.contains { isInside(location, $0) }
+    }
+
+    private func isInside(_ point: CGPoint, _ shape: [CGPoint]) -> Bool {
+        Path { $0.addLines(shape) }.contains(point)
+    }
+}
+
+// MARK: - Area and crossed lines
+extension MapViewModel {
+    /// square meters, without the cut-outs
+    var area: Double? {
+        guard !drawing.isCutting, isAreaClosed, warning == nil else {
+            return nil
+        }
+        let areas = drawing.shapes.map(squareMeters)
+        return areas[0] - areas.dropFirst().reduce(0, +)
+    }
+
+    /// the last one is still open while cutting
+    var closedCutOuts: Range<Int> {
+        1..<(drawing.isCutting ? current : drawing.shapes.count)
+    }
+
+    func cutOutArea(at index: Int) -> Double {
+        squareMeters(drawing.shapes[index])
+    }
+
+    func cutOutCenter(at index: Int) -> CGPoint {
+        let corners = drawing.points[index].dropLast()
+        let count = CGFloat(corners.count)
+        return CGPoint(
+            x: corners.map(\.x).reduce(0, +) / count,
+            y: corners.map(\.y).reduce(0, +) / count
+        )
+    }
+
+    var warning: LocalizedStringResource? {
+        if !crossedPoints.isEmpty { return Strings.twoEdgesCrossText }
+
+        let cutOuts = drawing.points.dropFirst().filter { !$0.isEmpty }
+        let isOutside = cutOuts.contains { !isInside($0[0], drawing.points[0]) }
+        /// a cut-out around another one takes its area two times
+        let isAround = cutOuts.indices.contains { i in
+            cutOuts.indices.contains { j in
+                i != j && isInside(cutOuts[i][0], cutOuts[j])
+            }
+        }
+        return isOutside || isAround ? Strings.keepCutOutInsideText : nil
+    }
+
+    /// corners of every two lines that cross each other
+    var crossedPoints: Set<CGPoint> {
+        let lines = drawing.points.flatMap { zip($0, $0.dropFirst()) }
+        var crossed: Set<CGPoint> = []
+
+        for (i, one) in lines.enumerated() {
+            for two in lines.dropFirst(i + 1) where isCrossing(one, two) {
+                crossed.formUnion([one.0, one.1, two.0, two.1])
+            }
+        }
+        return crossed
+    }
+
+    /// two lines cross when each one has the ends of the other on its two sides
+    private func isCrossing(
+        _ one: (CGPoint, CGPoint),
+        _ two: (CGPoint, CGPoint)
+    ) -> Bool {
+        side(one, two.0) * side(one, two.1) < 0
+            && side(two, one.0) * side(two, one.1) < 0
+    }
+
+    private func side(_ line: (CGPoint, CGPoint), _ point: CGPoint) -> CGFloat {
+        (line.1.x - line.0.x) * (point.y - line.0.y)
+            - (line.1.y - line.0.y) * (point.x - line.0.x)
+    }
+
+    private func squareMeters(_ shape: [CLLocationCoordinate2D]) -> Double {
+        guard let first = shape.first else { return 0 }
+        let start = MKMapPoint(first)
+        let corners = shape.map(MKMapPoint.init)
+        var sum = 0.0
+
+        for (a, b) in zip(corners, corners.dropFirst()) {
+            sum += (a.x - start.x) * (b.y - start.y)
+            sum -= (b.x - start.x) * (a.y - start.y)
+        }
+        /// not MKMetersPerMapPointAtLatitude, it makes the area 0.5% smaller
+        let width = start.distance(to: MKMapPoint(x: start.x + 1000, y: start.y))
+        let height = start.distance(to: MKMapPoint(x: start.x, y: start.y + 1000))
+        return abs(sum) / 2 * (width / 1000) * (height / 1000)
+    }
+}
+
+extension CLLocationCoordinate2D {
+    fileprivate func distance(to other: CLLocationCoordinate2D)
+        -> CLLocationDistance
+    {
+        MKMapPoint(self).distance(to: MKMapPoint(other))
+    }
+}

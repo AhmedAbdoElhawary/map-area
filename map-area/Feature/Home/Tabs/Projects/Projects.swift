@@ -38,7 +38,9 @@ struct ProjectsView: View {
                     .multilineTextAlignment(.center)
                     .padding(.bottom, Gap.s8)
                 
-                NewProjectsButton()
+                BaseButton(icon: Image.add, title: Strings.newProject){
+                    
+                }
         
             }
             .padding(.horizontal, Gap.s52)
@@ -91,26 +93,5 @@ private struct MeasureCard: View {
             .background(.vSurfaceRaised, in: .rect(cornerRadius: Radius.controlx16))
         }
         .buttonStyle(PressStyle())
-    }
-}
-
-private struct NewProjectsButton: View {
-
-    var body: some View {
-        Button {
-            /// todo: make an action
-        } label: {
-            HStack {
-                Image.add
-                    .foregroundStyle(.vOnPrimary)
-
-                Text(Strings.newProject)
-                    .calloutStrong(color: .vOnPrimary)
-                    
-            }
-        }
-        .padding(.horizontal,Gap.s24)
-        .padding(.vertical,Gap.s16)
-        .background(.vPrimary, in: .rect(cornerRadius: Radius.buttonMax))
     }
 }

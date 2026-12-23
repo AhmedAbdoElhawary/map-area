@@ -36,6 +36,7 @@ enum Size {
     static let grabberHeightx5: CGFloat = 5
     static let progressx6: CGFloat = 6
     static let iconTinyx12: CGFloat = 12
+    static let iconSmallx16: CGFloat = 16
     static let iconSmallx18: CGFloat = 18
     static let iconx20: CGFloat = 20
     static let stakex20: CGFloat = 20

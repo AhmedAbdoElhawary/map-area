@@ -10,41 +10,38 @@ import SwiftUI
 
 struct MapMagnifier: View {
     let vm: MapViewModel
+    @State private var photo: UIImage?
 
     private let size = Size.magnifierx88
-    /// bigger than the circle, to hide the Legal label of the map
-    private let mapSize = Size.magnifierx88 * 2
     private let zoom: CGFloat = 2.5
     private let distanceFromPin: CGFloat = 72
 
     var body: some View {
         GeometryReader { screen in
-            if let index = vm.pinThatHoldingIndex, let camera = vm.camera {
+            if let index = vm.pinThatHoldingIndex {
                 let pin = vm.points[index]
                 let isAbove = pin.y - distanceFromPin - size / 2 > Gap.s8
-                let screenHeight =
-                    screen.size.height + screen.safeAreaInsets.top
-                    + screen.safeAreaInsets.bottom
 
                 ZStack {
-                    Map(
-                        position: .constant(
-                            .camera(
-                                MapCamera(
-                                    centerCoordinate: vm.corners[index],
-                                    /// small map shows the same ground as the big one, so the height matters too
-                                    distance: camera.distance / zoom
-                                        * (mapSize / screenHeight),
-                                    heading: camera.heading,
-                                    pitch: camera.pitch
-                                )
+                    if let photo {
+                        Image(uiImage: photo)
+                            .resizable()
+                            .frame(
+                                width: photo.size.width * zoom,
+                                height: photo.size.height * zoom
                             )
-                        ),
-                        interactionModes: []
-                    )
-                    .mapStyle(vm.mapStyle)
-                    .frame(width: mapSize, height: mapSize)
-                    .frame(width: size, height: size)
+                            .offset(
+                                x: size / 2 - pin.x * zoom,
+                                /// the photo starts from the top of the screen, the pin from the safe area
+                                y: size / 2
+                                    - (pin.y + screen.safeAreaInsets.top) * zoom
+                            )
+                            .frame(
+                                width: size,
+                                height: size,
+                                alignment: .topLeading
+                            )
+                    }
 
                     AreaLines(
                         shapes: vm.drawing.points.map { shape in
@@ -91,6 +88,27 @@ struct MapMagnifier: View {
             value: vm.pinThatHoldingIndex
         )
         .allowsHitTesting(false)
+        /// one photo is enough, the map doesn't move while dragging the pin
+        .onChange(of: vm.pinThatHoldingIndex == nil) { _, isFree in
+            photo = isFree ? nil : mapPhoto()
+        }
+    }
+
+    /// from uikit, swiftui can't take a photo of a map
+    private func mapPhoto() -> UIImage? {
+        let scenes = UIApplication.shared.connectedScenes
+        let window = scenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }.first
+        guard let map = window?.firstMap else { return nil }
+
+        return UIGraphicsImageRenderer(bounds: map.bounds).image { _ in
+            map.drawHierarchy(in: map.bounds, afterScreenUpdates: false)
+        }
+    }
+}
+
+extension UIView {
+    fileprivate var firstMap: MKMapView? {
+        self as? MKMapView ?? subviews.lazy.compactMap(\.firstMap).first
     }
 }
 

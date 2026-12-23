@@ -69,6 +69,7 @@ enum Strings {
     static let freePlan = LocalizedStringResource("freePlan", defaultValue: "Free plan")
     static let frontYard = LocalizedStringResource("frontYard", defaultValue: "Front yard")
     static let frontYardAndText = LocalizedStringResource("frontYardAndText", defaultValue: "Front yard and backyard in one project, minus the pool.")
+    static let ft = LocalizedStringResource("ft", defaultValue: "ft")
     static let ftOfEdges = LocalizedStringResource("ftOfEdges", defaultValue: "ft of edges")
     static let ftOfFence = LocalizedStringResource("ftOfFence", defaultValue: "ft of fence")
     static let getPro = LocalizedStringResource("getPro", defaultValue: "Get Pro")
@@ -98,6 +99,7 @@ enum Strings {
     }
     static let measurements = LocalizedStringResource("measurements", defaultValue: "Measurements")
     static let measureTheGroundText = LocalizedStringResource("measureTheGroundText", defaultValue: "Measure the ground. Price the job.")
+    static let meters = LocalizedStringResource("meters", defaultValue: "m")
     static let mulch = LocalizedStringResource("mulch", defaultValue: "Mulch")
     static let myLogo = LocalizedStringResource("myLogo", defaultValue: "My logo")
     static let name = LocalizedStringResource("name", defaultValue: "Name")

@@ -11,9 +11,13 @@ struct TopBar: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let vm: MapViewModel
     @FocusState.Binding var isSearching: Bool
+    @AppStorage("isSatellite") private var isSatellite = true
+    @State private var text = ""
+    @State private var cancelWidth: CGFloat = 0
 
     var body: some View {
         let isEmpty = vm.isEmpty
+        let trailingWidth = isSearching ? cancelWidth : Size.tapx44
 
         GlassEffectContainer(spacing: 10) {
             ZStack(alignment: .topLeading) {
@@ -25,12 +29,27 @@ struct TopBar: View {
                     vm.closeProject()
                 }
 
-                SearchBar(vm: vm, isShown: isEmpty, isSearching: $isSearching)
-                    .padding(.trailing, isEmpty ? Size.tapx44 + 10 : 0)
+                SearchBar(
+                    vm: vm,
+                    isShown: isEmpty,
+                    isSearching: $isSearching,
+                    text: $text
+                )
+                    .padding(.trailing, isEmpty ? trailingWidth + 10 : 0)
                     .frame(maxWidth: .infinity, alignment: .trailing)
 
-                GlassButton(icon: .mapStyle, title: Strings.mapStyle) {
-                    vm.isSatellite.toggle()
+                GlassButton(
+                    icon: .mapStyle,
+                    title: Strings.mapStyle,
+                    isShown: !isSearching
+                ) {
+                    isSatellite.toggle()
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+
+                CancelButton(isShown: isSearching, width: $cancelWidth) {
+                    text = ""
+                    isSearching = false
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -38,6 +57,10 @@ struct TopBar: View {
         .animation(
             Motion.resolved(Motion.standard, reduce: reduceMotion),
             value: isEmpty
+        )
+        .animation(
+            Motion.resolved(Motion.standard, reduce: reduceMotion),
+            value: isSearching
         )
     }
 }
@@ -80,6 +103,28 @@ private struct GlassButton: View {
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(Text(title))
+        .modifier(GlassDrop(isShown: isShown))
+    }
+}
+
+private struct CancelButton: View {
+    let isShown: Bool
+    @Binding var width: CGFloat
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(Strings.cancel)
+                .buttonCompact(color: .vInk)
+                .fixedSize()
+                .padding(.horizontal, Gap.s16)
+                .frame(height: Size.tapx44)
+                .contentShape(.capsule)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
+                    width = $0
+                }
+        }
+        .buttonStyle(PressStyle())
         .modifier(GlassDrop(isShown: isShown))
     }
 }

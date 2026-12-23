@@ -9,10 +9,9 @@ import MapKit
 import SwiftUI
 
 struct MapView: View {
-    @State private var showSheet = true
     @State private var vm = MapViewModel()
     @FocusState private var isSearching: Bool
-    @Environment(\.openURL) private var openURL
+    @AppStorage("isDrawedPinBefore") private var isDrawedBefore = false
 
     var body: some View {
         MapReader { proxy in
@@ -33,10 +32,12 @@ struct MapView: View {
                         if isSearching {
                             isSearching = false
                         } else {
+                            if !isDrawedBefore { isDrawedBefore = true }
                             vm.tapMap(at: tap.location, proxy: proxy)
                         }
                     }
                 )
+                .modifier(MapSheet(vm: vm, proxy: proxy))
                 /// not map content, the map redraws its lines late and they lag behind the pin
                 .overlay {
                     Group {
@@ -47,7 +48,10 @@ struct MapView: View {
                     .environment(\.layoutDirection, .leftToRight)
                 }
                 .overlay(alignment: .top) {
-                    TopBar(vm: vm, isSearching: $isSearching)                        .padding(.horizontal, Gap.s16)
+                    TopBar(vm: vm, isSearching: $isSearching).padding(
+                        .horizontal,
+                        Gap.s16
+                    )
                 }
                 .overlay(alignment: .topTrailing) {
                     ToolActions(vm: vm, proxy: proxy)
@@ -60,24 +64,15 @@ struct MapView: View {
                         .padding(.leading, Gap.s16)
                 }
                 .overlay(alignment: .bottom) {
-                    StartDialog(vm: vm, isSearching: isSearching)
-                        .padding(.horizontal, Gap.s16)
-                        /// for legal label
-                        .padding(.bottom, Gap.s32)
-                }
-                .alert(
-                    Text(Strings.allowLocation),
-                    isPresented: $vm.isLocationAlertShown
-                ) {
-                    Button(Strings.settings) {
-                        openURL(
-                            URL(string: UIApplication.openSettingsURLString)!
-                        )
+                    if !isDrawedBefore {
+                        StartDialog(vm: vm, isSearching: isSearching)
+                            .padding(.horizontal, Gap.s16)
+                            /// for legal label
+                            .padding(.bottom, Gap.s32)
                     }
-                    Button(Strings.notNow, role: .cancel) {}
-                } message: {
-                    Text(Strings.plotwiseUsesYourText)
+
                 }
+                .modifier(LocationAlert(vm: vm, isInSheet: false))
                 .task {
                     await vm.moveToUserLocation()
                 }

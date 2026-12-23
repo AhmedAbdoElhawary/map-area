@@ -16,7 +16,7 @@ struct StartDialog: View {
             image: .emptyProjects,
             title: Strings.wheresTheGround,
             text: Strings.tapTheMapText,
-            isShown: vm.drawing.shapes[0].isEmpty && !isSearching
+            isShown: vm.isEmpty && !isSearching
         )
     }
 }

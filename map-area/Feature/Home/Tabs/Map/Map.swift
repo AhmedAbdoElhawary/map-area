@@ -59,6 +59,12 @@ struct MapView: View {
                         .padding(.top, 108)
                         .padding(.leading, Gap.s16)
                 }
+                .overlay(alignment: .bottom) {
+                    StartDialog(vm: vm, isSearching: isSearching)
+                        .padding(.horizontal, Gap.s16)
+                        /// for legal label
+                        .padding(.bottom, Gap.s32)
+                }
                 .alert(
                     Text(Strings.allowLocation),
                     isPresented: $vm.isLocationAlertShown

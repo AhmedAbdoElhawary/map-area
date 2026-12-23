@@ -42,7 +42,7 @@ struct MapMagnifier: View {
                         ),
                         interactionModes: []
                     )
-                    .mapStyle(.standard(elevation: .realistic))
+                    .mapStyle(vm.mapStyle)
                     .frame(width: mapSize, height: mapSize)
                     .frame(width: size, height: size)
 

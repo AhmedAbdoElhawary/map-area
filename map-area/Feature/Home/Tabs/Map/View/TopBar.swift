@@ -8,24 +8,38 @@
 import SwiftUI
 
 struct TopBar: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let vm: MapViewModel
     @FocusState.Binding var isSearching: Bool
 
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            if vm.drawing.shapes[0].isEmpty {
-                SearchBar(vm: vm, isSearching: $isSearching)
-            } else {
-                GlassButton(icon: .close, title: Strings.closeProject) {
+        let isEmpty = vm.drawing.shapes[0].isEmpty
+
+        GlassEffectContainer(spacing: 10) {
+            /// all three stay here, glass jumps with no animation when if/else swaps it
+            ZStack(alignment: .topLeading) {
+                GlassButton(
+                    icon: .close,
+                    title: Strings.closeProject,
+                    isShown: !isEmpty
+                ) {
                     vm.closeProject()
                 }
-                Spacer()
-            }
 
-            GlassButton(icon: .mapStyle, title: Strings.mapStyle) {
-                vm.isSatellite.toggle()
+                SearchBar(vm: vm, isShown: isEmpty, isSearching: $isSearching)
+                    .padding(.trailing, isEmpty ? Size.tapx44 + 10 : 0)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+
+                GlassButton(icon: .mapStyle, title: Strings.mapStyle) {
+                    vm.isSatellite.toggle()
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
+        .animation(
+            Motion.resolved(Motion.standard, reduce: reduceMotion),
+            value: isEmpty
+        )
     }
 }
 
@@ -55,6 +69,7 @@ private struct SearchButton: View {
 private struct GlassButton: View {
     let icon: ImageResource
     let title: LocalizedStringResource
+    var isShown = true
     let action: () -> Void
 
     var body: some View {
@@ -62,10 +77,10 @@ private struct GlassButton: View {
             UImage(image: icon, size: Size.iconSmallx18)
                 .foregroundStyle(.vInk)
                 .frame(width: Size.tapx44, height: Size.tapx44)
-                .modifier(MapGlass(radius: Radius.buttonMax))
                 .contentShape(.circle)
         }
         .buttonStyle(PressStyle())
         .accessibilityLabel(Text(title))
+        .modifier(GlassDrop(isShown: isShown))
     }
 }

@@ -59,7 +59,7 @@ private struct BottomSheet: View {
     let vm: MapViewModel
     let proxy: MapProxy
     @Binding var sheetHeight: CGFloat
-    @AppStorage("areaUnit") private var unit = AreaUnit.sqFt
+    @AppStorage("units") private var units = UnitSystem.automatic
     @State private var isMedium = true
     @State private var lowHeight: CGFloat = 130
     @State private var mediumHeight: CGFloat = 270
@@ -70,10 +70,10 @@ private struct BottomSheet: View {
         let progress = (height - lowHeight) / (mediumHeight - lowHeight)
 
         VStack(alignment: .leading, spacing: Gap.s12) {
-            Readout(vm: vm, unit: $unit)
+            Readout(vm: vm, units: units)
 
             ZStack(alignment: .topLeading) {
-                Summary(vm: vm, unit: unit)
+                Summary(vm: vm, units: units)
                     .onGeometryChange(for: CGFloat.self) {
                         $0.frame(in: .named("sheet")).maxY
                     } action: {
@@ -81,11 +81,11 @@ private struct BottomSheet: View {
                     }
                     .opacity(1 - progress * 3)
 
-                Details(vm: vm, proxy: proxy, unit: unit)
+                Details(vm: vm, proxy: proxy, units: units)
                     .opacity(progress * 1.7 - 0.45)
             }
             /// 1 ft equals 0.3 m for swift, so the texts don't change without it
-            .id(unit)
+            .id(units)
         }
         .padding(.horizontal, Gap.s20)
         .padding(.top, Gap.s28)
@@ -120,12 +120,19 @@ private struct BottomSheet: View {
 
 private struct Readout: View {
     let vm: MapViewModel
-    @Binding var unit: AreaUnit
+    let units: UnitSystem
+    /// nil until the user picks one, then the area size doesn't change it
+    @State private var pickedLarge: Bool?
 
     var body: some View {
-        let area = vm.area.map { unit.area($0).value }
+        let area = vm.area ?? 0
+        let isLarge = pickedLarge ?? (area >= units.large.squareMeters)
+        let unit = isLarge ? units.large(for: area) : units.small
         let isOpen = !vm.isAreaClosed && !vm.drawing.isCutting
-        let value = isOpen ? unit.length(vm.perimeter).value : area
+        let value = isOpen
+            ? units.length(vm.perimeter).value
+            : vm.area.map { $0 / unit.squareMeters }
+        let digits = isLarge && !isOpen ? 2 : (value ?? 0) < 100 ? 1 : 0
 
         VStack(alignment: .leading, spacing: 0) {
             Text(Strings.newProject)
@@ -134,7 +141,7 @@ private struct Readout: View {
             HStack(alignment: .bottom) {
                 Group {
                     if let value {
-                        Text(value, format: .number.precision(.fractionLength(value < 100 ? 1 : 0)))
+                        Text(value, format: .number.precision(.fractionLength(digits)))
                             .contentTransition(.numericText())
                     } else {
                         Text(verbatim: "—")
@@ -144,14 +151,23 @@ private struct Readout: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
 
-                Text(isOpen ? unit.lengthTitle : unit.areaTitle)
+                Text(isOpen ? units.lengthTitle : unit.title)
                     .unit()
                     .padding(.bottom, Gap.s8)
 
                 Spacer()
 
-                AreaUnitPicker(unit: $unit)
+                if vm.area != nil {
+                    Picker("", selection: Binding { isLarge } set: { pickedLarge = $0 }) {
+                        Text(units.small.title).tag(false)
+
+                        Text(units.large(for: area).title).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .controlSize(.large)
+                    .frame(width: 140)
                     .padding(.bottom, Gap.s4)
+                }
             }
         }
     }
@@ -159,7 +175,7 @@ private struct Readout: View {
 
 private struct Summary: View {
     let vm: MapViewModel
-    let unit: AreaUnit
+    let units: UnitSystem
 
     var body: some View {
         Group {
@@ -172,7 +188,7 @@ private struct Summary: View {
             } else {
                 HStack(spacing: Gap.s4) {
                     Text(Strings.perimeter)
-                    Text(unit.length(vm.perimeter), digits: 0)
+                    Text(units.length(vm.perimeter), digits: 0)
                 }
             }
         }
@@ -183,7 +199,7 @@ private struct Summary: View {
 private struct Details: View {
     let vm: MapViewModel
     let proxy: MapProxy
-    let unit: AreaUnit
+    let units: UnitSystem
 
     var body: some View {
         let isDone = vm.isAreaClosed && !vm.drawing.isCutting
@@ -193,11 +209,11 @@ private struct Details: View {
             HStack(spacing: Gap.s8) {
                 Card(
                     title: Strings.perimeter,
-                    value: Text(unit.length(vm.perimeter), digits: 0)
+                    value: Text(units.length(vm.perimeter), digits: 0)
                 )
                 Card(
                     title: Strings.cutOuts,
-                    value: Text(unit.area(0 - vm.cutOutsArea), digits: 0)
+                    value: Text(units.area(0 - vm.cutOutsArea), digits: 0)
                 )
                 Card(
                     title: Strings.sides,
@@ -248,21 +264,5 @@ private struct Card: View {
         .padding(.vertical, Gap.s8)
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(.vFillMuted, in: .rect(cornerRadius: Radius.tilex14))
-    }
-}
-
-private struct AreaUnitPicker: View {
-    @Binding var unit: AreaUnit
-
-    var body: some View {
-        Picker("", selection: $unit) {
-            Text(Strings.sqFt).tag(AreaUnit.sqFt)
-
-            Text(Strings.squareMeters).tag(AreaUnit.m2)
-
-        }
-        .pickerStyle(.segmented)
-        .controlSize(.large)
-        .frame(width: 140)
     }
 }

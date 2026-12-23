@@ -86,43 +86,31 @@ struct AreaLayerMap: View {
 
 private struct LengthTag: View {
     let meters: CLLocationDistance
+    @AppStorage("areaUnit") private var unit = AreaUnit.sqFt
 
     var body: some View {
-        Text(
-            Measurement(value: meters, unit: UnitLength.meters).converted(
-                to: .feet
-            ),
-            format: .measurement(
-                width: .abbreviated,
-                usage: .asProvided,
-                numberFormatStyle: .number.precision(.fractionLength(1))
-            )
-        )
-        .mapTag()
-        .textCase(.uppercase)
-        .padding(.horizontal, Gap.s6)
-        .padding(.vertical, Gap.s4)
-        .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
-        .shadow(radius: 5)
+        Text(unit.length(meters), digits: 1)
+            .id(unit)
+            .mapTag()
+            .textCase(.uppercase)
+            .padding(.horizontal, Gap.s6)
+            .padding(.vertical, Gap.s4)
+            .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
+            .shadow(radius: 5)
     }
 }
 
 private struct CutOutTag: View {
     let meters: Double
+    @AppStorage("areaUnit") private var unit = AreaUnit.sqFt
 
     var body: some View {
-        Text(
-            Measurement(value: meters, unit: UnitArea.squareMeters),
-            format: .measurement(
-                width: .abbreviated,
-                usage: .asProvided,
-                numberFormatStyle: .number.precision(.fractionLength(1))
-            )
-        )
-        .mapTag()
-        .padding(.horizontal, Gap.s6)
-        .padding(.vertical, Gap.s4)
-        .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
-        .shadow(radius: 5)
+        Text(unit.area(meters), digits: 1)
+            .id(unit)
+            .mapTag()
+            .padding(.horizontal, Gap.s6)
+            .padding(.vertical, Gap.s4)
+            .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
+            .shadow(radius: 5)
     }
 }

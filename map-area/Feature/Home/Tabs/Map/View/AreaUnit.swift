@@ -7,25 +7,76 @@
 
 import SwiftUI
 
-enum AreaUnit: String {
-    case sqFt, m2
+enum AreaUnit {
+    case sqFt, acre, m2, hectare, kirat, feddan
 
-    var areaTitle: LocalizedStringResource {
-        self == .sqFt ? Strings.sqFt : Strings.squareMeters
+    var title: LocalizedStringResource {
+        switch self {
+        case .sqFt: Strings.sqFt
+        case .acre: Strings.acre
+        case .m2: Strings.squareMeters
+        case .hectare: Strings.hectare
+        case .kirat: Strings.kirat
+        case .feddan: Strings.feddan
+        }
+    }
+
+    var squareMeters: Double {
+        switch self {
+        case .sqFt: 0.09290304
+        case .acre: 4046.8564224
+        case .m2: 1
+        case .hectare: 10_000
+        case .kirat: Self.feddan.squareMeters / 24
+        case .feddan: 4200.8333
+        }
+    }
+}
+
+enum UnitSystem: String, CaseIterable {
+    case automatic, feet, hectares, feddan
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .automatic: Strings.automaticUnits
+        case .feet: Strings.feetAndAcres
+        case .hectares: Strings.metresAndHectares
+        case .feddan: Strings.metresAndFeddan
+        }
+    }
+
+    private var current: UnitSystem {
+        guard self == .automatic else { return self }
+        if Locale.current.region == .egypt { return .feddan }
+        return Locale.current.measurementSystem == .metric ? .hectares : .feet
+    }
+
+    var small: AreaUnit { current == .feet ? .sqFt : .m2 }
+
+    var large: AreaUnit {
+        switch current {
+        case .feet: .acre
+        case .feddan: .feddan
+        default: .hectare
+        }
+    }
+
+    func large(for squareMeters: Double) -> AreaUnit {
+        large == .feddan && squareMeters < large.squareMeters ? .kirat : large
     }
 
     var lengthTitle: LocalizedStringResource {
-        self == .sqFt ? Strings.ft : Strings.meters
+        current == .feet ? Strings.ft : Strings.meters
     }
 
     func area(_ squareMeters: Double) -> Measurement<UnitArea> {
         Measurement(value: squareMeters, unit: .squareMeters)
-            .converted(to: self == .sqFt ? .squareFeet : .squareMeters)
+            .converted(to: current == .feet ? .squareFeet : .squareMeters)
     }
 
     func length(_ meters: Double) -> Measurement<UnitLength> {
         Measurement(value: meters, unit: .meters)
-            .converted(to: self == .sqFt ? .feet : .meters)
+            .converted(to: current == .feet ? .feet : .meters)
     }
 }
 

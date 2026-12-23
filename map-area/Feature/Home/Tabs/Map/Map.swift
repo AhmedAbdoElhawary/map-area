@@ -19,6 +19,7 @@ struct MapView: View {
                 .mapStyle(.standard(elevation: .realistic))
                 .onMapCameraChange(frequency: .continuous) { context in
                     vm.camera = context.camera
+                    vm.visibleRect = context.rect
                     vm.updatePoints(proxy: proxy)
                 }
                 .highPriorityGesture(
@@ -490,18 +491,21 @@ private struct ToolRail: View {
         VStack(spacing: 2) {
             RailButton(icon: .corner, title: Strings.corners, isOn: !isCutting) {
                 vm.cancelCut()
+                vm.centerShape()
             }
 
             RailButton(icon: .cutout, title: Strings.cutOuts, isOn: isCutting) {
                 isCutting ? vm.cancelCut() : vm.startCut()
+                vm.centerShape()
             }
             .disabled(!vm.canCut)
 
             RailButton(icon: .undo, title: Strings.undo) {
                 vm.undo(proxy: proxy)
+                vm.centerShape()
             }
             .disabled(!vm.canUndo)
-
+            
             RailButton(icon: .locate, title: Strings.useMyLocation) {
                 Task { await vm.tapLocate() }
             }

@@ -27,6 +27,7 @@ final class MapViewModel {
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
+    var visibleRect: MKMapRect?
     var camera: MapCamera?
     /// this for when tap on pin without it, it move directly the pin to your closer fingure tapped
     /// means if the pin in 10 and you tap in 14 wil jump without any animation the pin to 14, so this makes the pin move with your fingure from the begin
@@ -106,7 +107,38 @@ final class MapViewModel {
             )
         }
     }
-
+    
+    func centerShape() {
+        let corners = drawing.shapes[0]
+        guard !corners.isEmpty, let camera, let visibleRect else { return }
+    
+        let shape = MKPolygon(coordinates: corners, count: corners.count)
+            .boundingMapRect
+        let part = max(
+            shape.width / visibleRect.width,
+            shape.height / visibleRect.height
+        )
+    
+        withAnimation {
+            /// good size already, or one corner that has no size, so keep the zoom
+            if part == 0 || (0.15...0.8).contains(part) {
+                position = .camera(
+                    MapCamera(
+                        centerCoordinate: MKMapPoint(x: shape.midX, y: shape.midY)
+                            .coordinate,
+                        distance: camera.distance,
+                        heading: camera.heading,
+                        pitch: camera.pitch
+                    )
+                )
+            } else {
+                position = .rect(
+                    shape.insetBy(dx: -shape.width / 3, dy: -shape.height / 3)
+                )
+            }
+        }
+    }
+    
     private func userLocation() async -> CLLocationCoordinate2D? {
         let session = CLServiceSession(authorization: .whenInUse)
         defer { session.invalidate() }

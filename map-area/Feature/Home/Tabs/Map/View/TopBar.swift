@@ -8,18 +8,23 @@
 import SwiftUI
 
 struct TopBar: View {
-    let isDrawing: Bool
+    let vm: MapViewModel
+    @FocusState.Binding var isSearching: Bool
 
     var body: some View {
-        HStack(spacing: 10) {
-            if isDrawing {
-                GlassButton(icon: .close, title: Strings.closeProject) {}
-                Spacer()
+        HStack(alignment: .top, spacing: 10) {
+            if vm.drawing.shapes[0].isEmpty {
+                SearchBar(vm: vm, isSearching: $isSearching)
             } else {
-                SearchButton {}
+                GlassButton(icon: .close, title: Strings.closeProject) {
+                    vm.closeProject()
+                }
+                Spacer()
             }
 
-            GlassButton(icon: .mapStyle, title: Strings.mapStyle) {}
+            GlassButton(icon: .mapStyle, title: Strings.mapStyle) {
+                vm.isSatellite.toggle()
+            }
         }
     }
 }

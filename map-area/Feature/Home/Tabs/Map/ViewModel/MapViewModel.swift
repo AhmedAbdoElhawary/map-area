@@ -24,6 +24,11 @@ final class MapViewModel {
     var message: LocalizedStringResource?
     var isLocationAlertShown = false
     var isSatellite = false
+    var mapStyle: MapStyle {
+        isSatellite
+            ? .hybrid(elevation: .realistic)
+            : .standard(elevation: .realistic)
+    }
     
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
@@ -149,6 +154,26 @@ final class MapViewModel {
         }
     }
     
+    /// the map centers in the space above the sheet, so it jumps when the sheet changes
+    func keepMapStill(insetChange: CGFloat, proxy: MapProxy) {
+        guard let camera,
+            let center = proxy.convert(camera.centerCoordinate, to: .local),
+            let newCenter = proxy.convert(
+                CGPoint(x: center.x, y: center.y - insetChange / 2),
+                from: .local
+            )
+        else { return }
+
+        let newCamera = MapCamera(
+            centerCoordinate: newCenter,
+            distance: camera.distance,
+            heading: camera.heading,
+            pitch: camera.pitch
+        )
+        self.camera = newCamera
+        position = .camera(newCamera)
+    }
+
     private func userLocation() async -> CLLocationCoordinate2D? {
         let session = CLServiceSession(authorization: .whenInUse)
         defer { session.invalidate() }

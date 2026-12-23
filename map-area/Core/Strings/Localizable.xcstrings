@@ -411,6 +411,23 @@
         }
       }
     },
+    "closeProject" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إغلاق المشروع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close project"
+          }
+        }
+      }
+    },
     "closeShape" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1206,6 +1223,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Made with Plotwise"
+          }
+        }
+      }
+    },
+    "mapStyle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نمط الخريطة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map style"
           }
         }
       }

@@ -253,6 +253,24 @@ extension MapViewModel {
         return areas[0] - areas.dropFirst().reduce(0, +)
     }
 
+    /// the last one is still open while cutting
+    var closedCutOuts: Range<Int> {
+        1..<(drawing.isCutting ? current : drawing.shapes.count)
+    }
+
+    func cutOutArea(at index: Int) -> Double {
+        squareMeters(drawing.shapes[index])
+    }
+
+    func cutOutCenter(at index: Int) -> CGPoint {
+        let corners = drawing.points[index].dropLast()
+        let count = CGFloat(corners.count)
+        return CGPoint(
+            x: corners.map(\.x).reduce(0, +) / count,
+            y: corners.map(\.y).reduce(0, +) / count
+        )
+    }
+
     var warning: LocalizedStringResource? {
         if !crossedPoints.isEmpty { return Strings.twoEdgesCrossText }
 

@@ -84,6 +84,12 @@ private struct AreaLayer: View {
                     .allowsHitTesting(false)
             }
 
+            ForEach(vm.closedCutOuts, id: \.self) { index in
+                CutOutTag(meters: vm.cutOutArea(at: index))
+                    .position(vm.cutOutCenter(at: index))
+                    .allowsHitTesting(false)
+            }
+
             ForEach(points.indices, id: \.self) { index in
                 let highlighted = index == vm.highlightedIndex
 
@@ -263,6 +269,26 @@ private struct LengthTag: View {
         )
         .mapTag()
         .textCase(.uppercase)
+        .padding(.horizontal, Gap.s6)
+        .padding(.vertical, Gap.s4)
+        .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))
+        .shadow(radius: 5)
+    }
+}
+
+private struct CutOutTag: View {
+    let meters: Double
+
+    var body: some View {
+        Text(
+            Measurement(value: meters, unit: UnitArea.squareMeters),
+            format: .measurement(
+                width: .abbreviated,
+                usage: .asProvided,
+                numberFormatStyle: .number.precision(.fractionLength(1))
+            )
+        )
+        .mapTag()
         .padding(.horizontal, Gap.s6)
         .padding(.vertical, Gap.s4)
         .background(.vTagBg, in: .rect(cornerRadius: Radius.tagx2))

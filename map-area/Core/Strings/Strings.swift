@@ -252,4 +252,6 @@ enum Strings {
     static let zonesAndCutOuts = LocalizedStringResource("zonesAndCutOuts", defaultValue: "Zones and cut-outs")
     static let zonesInThisText = LocalizedStringResource("zonesInThisText", defaultValue: "Zones in this quote")
     static let zoomInCloseText = LocalizedStringResource("zoomInCloseText", defaultValue: "Zoom in close for the most exact edges.")
+    static let closeProject = LocalizedStringResource("closeProject", defaultValue: "Close project")
+    static let mapStyle = LocalizedStringResource("mapStyle", defaultValue: "Map style")
 }

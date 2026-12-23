@@ -12,11 +12,16 @@ struct MapView: View {
     @State private var vm = MapViewModel()
     @FocusState private var isSearching: Bool
     @AppStorage("isDrawedPinBefore") private var isDrawedBefore = false
+    @AppStorage("isSatellite") private var isSatellite = true
 
     var body: some View {
         MapReader { proxy in
             Map(position: $vm.position) { UserAnnotation() }
-                .mapStyle(vm.mapStyle)
+                .mapStyle(
+                    isSatellite
+                        ? .hybrid(elevation: .realistic)
+                        : .standard(elevation: .realistic)
+                )
                 .onMapCameraChange(frequency: .continuous) { context in
                     vm.camera = context.camera
                     vm.visibleRect = context.rect

@@ -13,10 +13,9 @@ struct TopBar: View {
     @FocusState.Binding var isSearching: Bool
 
     var body: some View {
-        let isEmpty = vm.drawing.shapes[0].isEmpty
+        let isEmpty = vm.isEmpty
 
         GlassEffectContainer(spacing: 10) {
-            /// all three stay here, glass jumps with no animation when if/else swaps it
             ZStack(alignment: .topLeading) {
                 GlassButton(
                     icon: .close,

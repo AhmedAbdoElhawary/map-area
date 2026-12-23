@@ -16,7 +16,6 @@ final class PlaceSearch: NSObject, MKLocalSearchCompleterDelegate {
     override init() {
         super.init()
         completer.delegate = self
-        /// without .query, its rows are only words and not a place to move to
         completer.resultTypes = [.address, .pointOfInterest]
     }
 

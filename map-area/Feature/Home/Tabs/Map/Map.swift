@@ -11,12 +11,17 @@ import SwiftUI
 struct MapView: View {
     @State private var showSheet = true
     @State private var vm = MapViewModel()
+    @FocusState private var isSearching: Bool
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         MapReader { proxy in
             Map(position: $vm.position) { UserAnnotation() }
-                .mapStyle(.standard(elevation: .realistic))
+                .mapStyle(
+                    vm.isSatellite
+                        ? .hybrid(elevation: .realistic)
+                        : .standard(elevation: .realistic)
+                )
                 .onMapCameraChange(frequency: .continuous) { context in
                     vm.camera = context.camera
                     vm.visibleRect = context.rect
@@ -24,7 +29,12 @@ struct MapView: View {
                 }
                 .highPriorityGesture(
                     SpatialTapGesture().onEnded { tap in
-                        vm.tapMap(at: tap.location, proxy: proxy)
+                        /// closes the keyboard only, or it puts a pin by mistake
+                        if isSearching {
+                            isSearching = false
+                        } else {
+                            vm.tapMap(at: tap.location, proxy: proxy)
+                        }
                     }
                 )
                 /// not map content, the map redraws its lines late and they lag behind the pin
@@ -37,8 +47,7 @@ struct MapView: View {
                     .environment(\.layoutDirection, .leftToRight)
                 }
                 .overlay(alignment: .top) {
-                    TopBar(isDrawing: !vm.drawing.shapes[0].isEmpty)
-                        .padding(.horizontal, Gap.s16)
+                    TopBar(vm: vm, isSearching: $isSearching)                        .padding(.horizontal, Gap.s16)
                 }
                 .overlay(alignment: .topTrailing) {
                     ToolActions(vm: vm, proxy: proxy)
@@ -55,7 +64,9 @@ struct MapView: View {
                     isPresented: $vm.isLocationAlertShown
                 ) {
                     Button(Strings.settings) {
-                        openURL(URL(string: UIApplication.openSettingsURLString)!)
+                        openURL(
+                            URL(string: UIApplication.openSettingsURLString)!
+                        )
                     }
                     Button(Strings.notNow, role: .cancel) {}
                 } message: {

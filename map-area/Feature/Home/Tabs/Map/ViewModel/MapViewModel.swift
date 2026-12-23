@@ -23,13 +23,7 @@ final class MapViewModel {
     private var history: [Drawing] = []
     var message: LocalizedStringResource?
     var isLocationAlertShown = false
-    var isSatellite = false
-    var mapStyle: MapStyle {
-        isSatellite
-            ? .hybrid(elevation: .realistic)
-            : .standard(elevation: .realistic)
-    }
-    
+
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )

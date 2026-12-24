@@ -18,19 +18,6 @@ struct MapHint: View {
                     .footnoteMedium(color: .vSurface)
                     .hintPadding()
                     .background(.vDanger, in: .rect(cornerRadius: Radius.controlx16))
-            } else if let area = vm.area {
-                Text(
-                    Measurement(value: area, unit: UnitArea.squareMeters)
-                        .converted(to: .squareFeet),
-                    format: .measurement(
-                        width: .abbreviated,
-                        usage: .asProvided,
-                        numberFormatStyle: .number.precision(.fractionLength(0))
-                    )
-                )
-                .footnoteMedium()
-                .hintPadding()
-                .modifier(MapGlass(radius: Radius.controlx16))
             }
         }
         .frame(maxWidth: 270, alignment: .leading)

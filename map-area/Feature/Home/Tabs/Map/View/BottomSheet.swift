@@ -8,88 +8,261 @@
 import MapKit
 import SwiftUI
 
+struct MapSheet: ViewModifier {
+    let vm: MapViewModel
+    let proxy: MapProxy
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var sheetHeight: CGFloat = 270
+    @State private var mapHeight: CGFloat = 0
+    @State private var safeBottom: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        let isShown = !vm.isEmpty
+        let bottom = isShown ? sheetHeight : 0
+
+        content
+            /// or the map shrinks and shows white under it when the sheet goes
+            .transaction(value: bottom) { $0.animation = nil }
+            .safeAreaPadding(.bottom, bottom)
+            .toolbarVisibility(isShown ? .hidden : .visible, for: .tabBar)
+            .animation(
+                Motion.resolved(Motion.standard, reduce: reduceMotion),
+                value: isShown
+            )
+            .sheet(isPresented: .constant(isShown)) {
+                BottomSheet(vm: vm, proxy: proxy, sheetHeight: $sheetHeight)
+            }
+            .onGeometryChange(for: CGFloat.self) {
+                $0.size.height + $0.safeAreaInsets.bottom
+            } action: {
+                mapHeight = $0
+            }
+            .onGeometryChange(for: CGFloat.self) {
+                $0.safeAreaInsets.bottom
+            } action: {
+                safeBottom = $0
+            }
+            .onChange(of: safeBottom + bottom) { old, new in
+                vm.keepMapStill(insetChange: new - old, proxy: proxy)
+            }
+            .onChange(of: isShown) {
+                /// the first pin can be under the sheet when it opens
+                if let pin = vm.points.first, pin.y > mapHeight - sheetHeight - 70 {
+                    /// after the padding, or the map jumps and doesn't fly
+                    Task { vm.centerShape() }
+                }
+            }
+    }
+}
+
 private struct BottomSheet: View {
+    let vm: MapViewModel
+    let proxy: MapProxy
+    @Binding var sheetHeight: CGFloat
+    @AppStorage("units") private var units = UnitSystem.automatic
+    @State private var isMedium = true
+    @State private var lowHeight: CGFloat = 130
+    @State private var mediumHeight: CGFloat = 270
+    @State private var height: CGFloat = 0
+
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(Strings.backyardLawn)
-                .overline(color: .vInkMuted)
+        /// 0 is low and 1 is medium
+        let progress = (height - lowHeight) / (mediumHeight - lowHeight)
+
+        VStack(alignment: .leading, spacing: Gap.s12) {
+            Readout(vm: vm, units: units)
+
+            ZStack(alignment: .topLeading) {
+                Summary(vm: vm, units: units)
+                    .onGeometryChange(for: CGFloat.self) {
+                        $0.frame(in: .named("sheet")).maxY
+                    } action: {
+                        lowHeight = $0 + Gap.s8
+                    }
+                    .opacity(1 - progress * 3)
+
+                Details(vm: vm, proxy: proxy, units: units)
+                    .opacity(progress * 1.7 - 0.45)
+            }
+            /// 1 ft equals 0.3 m for swift, so the texts don't change without it
+            .id(units)
+        }
+        .padding(.horizontal, Gap.s20)
+        .padding(.top, Gap.s28)
+        .padding(.bottom, Gap.s8)
+        .coordinateSpace(.named("sheet"))
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+            mediumHeight = $0
+        }
+        /// or the low sheet squeezes it
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+            height = $0
+        }
+        .presentationDetents(
+            [.height(lowHeight), .height(mediumHeight)],
+            selection: Binding {
+                .height(isMedium ? mediumHeight : lowHeight)
+            } set: {
+                isMedium = $0 == .height(mediumHeight)
+            }
+        )
+        .onChange(of: isMedium ? mediumHeight : lowHeight, initial: true) {
+            sheetHeight = $1
+        }
+        .presentationDragIndicator(.visible)
+        .presentationBackgroundInteraction(.enabled)
+        .interactiveDismissDisabled()
+        .modifier(LocationAlert(vm: vm, isInSheet: true))
+    }
+}
+
+private struct Readout: View {
+    let vm: MapViewModel
+    let units: UnitSystem
+    /// nil until the user picks one, then the area size doesn't change it
+    @State private var pickedLarge: Bool?
+
+    var body: some View {
+        let area = vm.area ?? 0
+        let isLarge = pickedLarge ?? (area >= units.large.squareMeters)
+        let unit = isLarge ? units.large(for: area) : units.small
+        let isOpen = !vm.isAreaClosed && !vm.drawing.isCutting
+        let value = isOpen
+            ? units.length(vm.perimeter).value
+            : vm.area.map { $0 / unit.squareMeters }
+        let digits = isLarge && !isOpen ? 2 : (value ?? 0) < 100 ? 1 : 0
+
+        VStack(alignment: .leading, spacing: 0) {
+            Text(Strings.newProject)
+                .overline()
 
             HStack(alignment: .bottom) {
-                Text("4,820")
-                    .displayL()
+                Group {
+                    if let value {
+                        Text(value, format: .number.precision(.fractionLength(digits)))
+                            .contentTransition(.numericText())
+                    } else {
+                        Text(verbatim: "—")
+                    }
+                }
+                .displayL()
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
 
-                Text(Strings.sqFt)
+                Text(isOpen ? units.lengthTitle : unit.title)
                     .unit()
-                    .padding(.bottom, Gap.s4)
+                    .padding(.bottom, Gap.s8)
 
                 Spacer()
 
-                AreaUnitPicker()
+                if vm.area != nil {
+                    Picker("", selection: Binding { isLarge } set: { pickedLarge = $0 }) {
+                        Text(units.small.title).tag(false)
+
+                        Text(units.large(for: area).title).tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                    .controlSize(.large)
+                    .frame(width: 140)
+                    .padding(.bottom, Gap.s4)
+                }
             }
-
-            HStack {
-                Card(title: Strings.perimeter, value: "298 ft")
-                Card(title: Strings.poolCutOut, value: "-5144 sq ft")
-                Card(title: Strings.sides, value: "5")
-            }
-
-            Spacer()
-
-            BaseButton(
-                icon: Image.add,
-                title: Strings.createQuotePdf,
-                infiniteWidth: true,
-            ) {
-
-            }
-
         }
-        .frame(
-            maxWidth: .infinity,
-            maxHeight: .infinity,
-            alignment: .topLeading
-        )
-        .padding(Gap.s20)
+    }
+}
 
-        .presentationDetents([.height(202), .medium, .large])
-        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-        .interactiveDismissDisabled()
+private struct Summary: View {
+    let vm: MapViewModel
+    let units: UnitSystem
+
+    var body: some View {
+        Group {
+            if let warning = vm.warning {
+                Text(warning)
+            } else if vm.drawing.isCutting {
+                Text(Strings.closeTheCutOutText)
+            } else if !vm.isAreaClosed {
+                Text(Strings.theAreaAppearsText)
+            } else {
+                HStack(spacing: Gap.s4) {
+                    Text(Strings.perimeter)
+                    Text(units.length(vm.perimeter), digits: 0)
+                }
+            }
+        }
+        .footnote()
+    }
+}
+
+private struct Details: View {
+    let vm: MapViewModel
+    let proxy: MapProxy
+    let units: UnitSystem
+
+    var body: some View {
+        let isDone = vm.isAreaClosed && !vm.drawing.isCutting
+        let isAllowed = isDone ? vm.area != nil : vm.allowClosingArea
+
+        VStack(spacing: Gap.s12) {
+            HStack(spacing: Gap.s8) {
+                Card(
+                    title: Strings.perimeter,
+                    value: Text(units.length(vm.perimeter), digits: 0)
+                )
+                Card(
+                    title: Strings.cutOuts,
+                    value: Text(units.area(0 - vm.cutOutsArea), digits: 0)
+                )
+                Card(
+                    title: Strings.sides,
+                    value: Text(vm.drawing.shapes[0].count - 1, format: .number)
+                )
+            }
+
+            Group {
+                if isDone {
+                    BaseButton(
+                        icon: Image.quote,
+                        title: Strings.createQuotePdf,
+                        infiniteWidth: true
+                    ) {
+
+                    }
+                } else {
+                    BaseButton(
+                        icon: Image.done,
+                        title: vm.drawing.isCutting ? Strings.closeCutOut : Strings.closeShape,
+                        infiniteWidth: true
+                    ) {
+                        vm.tapPin(at: 0, proxy: proxy)
+                    }
+                }
+            }
+            .disabled(!isAllowed)
+            .opacity(isAllowed ? 1 : Opacity.disabledx0o4)
+        }
     }
 }
 
 private struct Card: View {
     let title: LocalizedStringResource
-    let value: LocalizedStringResource
+    let value: Text
 
     var body: some View {
         VStack(alignment: .leading) {
             Text(title)
                 .caption()
 
-            Text(value)
+            value
                 .value()
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
         .padding(.horizontal, Gap.s12)
         .padding(.vertical, Gap.s8)
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(.vFillMuted, in: .rect(cornerRadius: Radius.tilex14))
-    }
-}
-
-enum AreaUnit { case sqFt, m2 }
-
-struct AreaUnitPicker: View {
-    @State private var unit = AreaUnit.sqFt
-
-    var body: some View {
-        Picker("", selection: $unit) {
-            Text(Strings.sqFt).tag(AreaUnit.sqFt)
-
-            Text(Strings.squareMeters).tag(AreaUnit.m2)
-
-        }
-        .pickerStyle(.segmented)
-        .controlSize(.large)
-        .frame(width: 140)
     }
 }

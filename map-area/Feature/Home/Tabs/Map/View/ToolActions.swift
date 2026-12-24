@@ -51,7 +51,7 @@ private struct RailButton: View {
 
     var body: some View {
         Button(action: action) {
-            UImage(image: icon, size: Size.iconx20)
+            UImage(image: icon, size: Size.iconSmallx18)
                 .foregroundStyle(isOn ? .vOnPrimary : .vInk)
                 .frame(width: Size.tapx44, height: Size.tapx44)
                 .background(isOn ? .vPrimary : .clear, in: .circle)

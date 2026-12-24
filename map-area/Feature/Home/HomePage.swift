@@ -37,7 +37,7 @@ struct HomePage: View {
                     Image.projects
                 }
             }
-
+            
             Tab(value: .settings) {
                 SettingsView()
             } label: {

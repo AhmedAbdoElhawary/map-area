@@ -14,14 +14,7 @@ struct SettingsView: View {
                 AppSection()
                 AboutSection()
             }
-            .navigationTitle(Text(Strings.settings))
-            .toolbar {
-                ToolbarItem(placement: .largeTitle) {
-                    Text(Strings.settings)
-                        .titleLarge()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
+            .largeTitle(Strings.settings)
         }
     }
 }

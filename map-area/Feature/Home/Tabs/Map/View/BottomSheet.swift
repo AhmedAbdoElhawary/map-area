@@ -6,6 +6,7 @@
 //
 
 import MapKit
+import SwiftData
 import SwiftUI
 
 struct MapSheet: ViewModifier {
@@ -46,8 +47,11 @@ struct MapSheet: ViewModifier {
                 vm.keepMapStill(insetChange: new - old, proxy: proxy)
             }
             .onChange(of: isShown) {
+                /// an opened project has no points yet
+                let isOpened = isShown && vm.points.isEmpty
                 /// the first pin can be under the sheet when it opens
-                if let pin = vm.points.first, pin.y > mapHeight - sheetHeight - 70 {
+                let isHidden = vm.points.first.map { $0.y > mapHeight - sheetHeight - 70 }
+                if isOpened || isHidden == true {
                     /// after the padding, or the map jumps and doesn't fly
                     Task { vm.centerShape() }
                 }
@@ -115,6 +119,7 @@ private struct BottomSheet: View {
         .presentationBackgroundInteraction(.enabled)
         .interactiveDismissDisabled()
         .modifier(LocationAlert(vm: vm, isInSheet: true))
+        .modifier(SaveAlerts(vm: vm))
     }
 }
 
@@ -135,8 +140,15 @@ private struct Readout: View {
         let digits = isLarge && !isOpen ? 2 : (value ?? 0) < 100 ? 1 : 0
 
         VStack(alignment: .leading, spacing: 0) {
-            Text(Strings.newProject)
-                .overline()
+            Group {
+                if let project = vm.project {
+                    Text(project.name)
+                } else {
+                    Text(Strings.newProject)
+                }
+            }
+            .overline()
+            .lineLimit(1)
 
             HStack(alignment: .bottom) {
                 Group {
@@ -200,6 +212,7 @@ private struct Details: View {
     let vm: MapViewModel
     let proxy: MapProxy
     let units: UnitSystem
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         let isDone = vm.isAreaClosed && !vm.drawing.isCutting
@@ -223,12 +236,22 @@ private struct Details: View {
 
             Group {
                 if isDone {
-                    BaseButton(
-                        icon: Image.quote,
-                        title: Strings.createQuotePdf,
-                        infiniteWidth: true
-                    ) {
+                    HStack(spacing: Gap.s8) {
+                        BaseButton(
+                            title: vm.isSaved ? Strings.saved : Strings.save,
+                            isSecondary: true
+                        ) {
+                            vm.tapSave(in: context)
+                        }
+                        .disabled(vm.isSaved)
 
+                        BaseButton(
+                            icon: Image.quote,
+                            title: Strings.createQuotePdf,
+                            infiniteWidth: true
+                        ) {
+
+                        }
                     }
                 } else {
                     BaseButton(
@@ -257,6 +280,8 @@ private struct Card: View {
 
             value
                 .value()
+                /// or the minus flips the number and the unit in arabic
+                .writingDirection(strategy: .layoutBased)
         }
         .lineLimit(1)
         .minimumScaleFactor(0.7)

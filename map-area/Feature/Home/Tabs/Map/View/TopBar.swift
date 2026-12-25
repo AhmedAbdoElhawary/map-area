@@ -26,7 +26,7 @@ struct TopBar: View {
                     title: Strings.closeProject,
                     isShown: !isEmpty
                 ) {
-                    vm.closeProject()
+                    vm.tapClose()
                 }
 
                 SearchBar(

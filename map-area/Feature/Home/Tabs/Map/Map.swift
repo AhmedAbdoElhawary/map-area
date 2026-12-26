@@ -9,7 +9,7 @@ import MapKit
 import SwiftUI
 
 struct MapView: View {
-    @State private var vm = MapViewModel()
+    @Bindable var vm: MapViewModel
     @FocusState private var isSearching: Bool
     @AppStorage("isDrawedPinBefore") private var isDrawedBefore = false
     @AppStorage("isSatellite") private var isSatellite = true

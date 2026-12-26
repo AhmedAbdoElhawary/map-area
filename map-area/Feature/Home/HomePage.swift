@@ -5,6 +5,7 @@
 //  Created by ahmed elhawary on 20/12/2026.
 //
 
+import SwiftData
 import SwiftUI
 
 enum AppTab: Hashable {
@@ -15,11 +16,12 @@ enum AppTab: Hashable {
 
 struct HomePage: View {
     @State var selectedTab: AppTab = .map
+    @State private var vm = MapViewModel()
 
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab(value: .map) {
-                MapView()
+                MapView(vm: vm)
             } label: {
                 Label {
                     Text(Strings.measure)
@@ -29,7 +31,12 @@ struct HomePage: View {
             }
 
             Tab(value: .projects) {
-                ProjectsView()
+                ProjectsView {
+                    selectedTab = .map
+                } onOpen: { project in
+                    vm.open(project) { selectedTab = .projects }
+                    selectedTab = .map
+                }
             } label: {
                 Label {
                     Text(Strings.projects)
@@ -56,4 +63,5 @@ struct HomePage: View {
 
 #Preview {
     HomePage()
+        .modelContainer(for: Project.self, inMemory: true)
 }

@@ -65,6 +65,20 @@ enum UnitSystem: String, CaseIterable {
         large == .feddan && squareMeters < large.squareMeters ? .kirat : large
     }
 
+    /// large only when the area is big enough for it
+    func unit(for squareMeters: Double) -> AreaUnit {
+        squareMeters >= large.squareMeters ? large : small
+    }
+
+    func areaNumber(_ squareMeters: Double, in locale: Locale) -> String {
+        let unit = unit(for: squareMeters)
+        let value = squareMeters / unit.squareMeters
+        let digits = unit == large ? 2 : value < 100 ? 1 : 0
+        return value.formatted(
+            .number.precision(.fractionLength(digits)).locale(locale)
+        )
+    }
+
     var lengthTitle: LocalizedStringResource {
         current == .feet ? Strings.ft : Strings.meters
     }

@@ -109,6 +109,7 @@ enum Strings {
     static let newProject = LocalizedStringResource("newProject", defaultValue: "New project")
     static let newZone = LocalizedStringResource("newZone", defaultValue: "New zone")
     static let next = LocalizedStringResource("next", defaultValue: "Next")
+    // TODO(ahmed): don't show it before icloud works, projects are only on the phone now
     static let noAccountNeededText = LocalizedStringResource("noAccountNeededText", defaultValue: "No account needed. Projects stay on your iPhone and in your iCloud.")
     static let noMadeWithText = LocalizedStringResource("noMadeWithText", defaultValue: "No “Made with Plotwise” line on your PDFs.")
     static let noProjectsYet = LocalizedStringResource("noProjectsYet", defaultValue: "No projects yet")
@@ -293,6 +294,18 @@ enum Strings {
     static let couldNotSend = LocalizedStringResource("couldNotSend", defaultValue: "Couldn't send")
     static let messageKeptText = LocalizedStringResource("messageKeptText", defaultValue: "Your message is still here. Try again in a moment.")
     static let clearSearch = LocalizedStringResource("clearSearch", defaultValue: "Clear search")
+    static let saved = LocalizedStringResource("saved", defaultValue: "Saved")
+    static let saveThisArea = LocalizedStringResource("saveThisArea", defaultValue: "Save this area?")
+    static let findItInProjectsText = LocalizedStringResource("findItInProjectsText", defaultValue: "You'll find it in Projects.")
+    static let dontSave = LocalizedStringResource("dontSave", defaultValue: "Don't save")
+    static let nameThisArea = LocalizedStringResource("nameThisArea", defaultValue: "Name this area")
+    static let rename = LocalizedStringResource("rename", defaultValue: "Rename")
+    static let delete = LocalizedStringResource("delete", defaultValue: "Delete")
+    static let deleteThisProject = LocalizedStringResource("deleteThisProject", defaultValue: "Delete this project?")
+    static let cantBeUndoneText = LocalizedStringResource("cantBeUndoneText", defaultValue: "This can't be undone.")
+    static let today = LocalizedStringResource("today", defaultValue: "Today")
+    static let earlier = LocalizedStringResource("earlier", defaultValue: "Earlier")
+    static let noProjectsFound = LocalizedStringResource("noProjectsFound", defaultValue: "No projects found")
     static func kiratAndSahm(kirat: String, sahm: String) -> LocalizedStringResource {
         LocalizedStringResource("kiratAndSahm", defaultValue: "\(kirat) kirat \(sahm) sahm")
     }

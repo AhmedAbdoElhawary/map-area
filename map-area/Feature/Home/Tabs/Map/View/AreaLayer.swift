@@ -30,9 +30,12 @@ struct AreaLayerMap: View {
             }
 
             ForEach(vm.closedCutOuts, id: \.self) { index in
-                CutOutTag(meters: vm.cutOutArea(at: index))
-                    .position(vm.cutOutCenter(at: index))
-                    .allowsHitTesting(false)
+                /// empty until the map moves to an opened project
+                if !vm.drawing.points[index].isEmpty {
+                    CutOutTag(meters: vm.cutOutArea(at: index))
+                        .position(vm.cutOutCenter(at: index))
+                        .allowsHitTesting(false)
+                }
             }
 
             ForEach(points.indices, id: \.self) { index in

@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 @main struct MyApp: App {
@@ -9,9 +10,15 @@ import SwiftUI
             HomePage()
                 .environment(\.locale, language.locale)
                 .environment(\.layoutDirection, language.layoutDirection)
-                /// to make sure the ui rebuild when switching
+                .multilineTextAlignment(strategy: .layoutBased)
                 .id(language)
                 .preferredColorScheme(theme.colorScheme)
+                .onChange(of: language, initial: true) {
+                    for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                        scene.traitOverrides.layoutDirection = .init(language.layoutDirection)
+                    }
+                }
         }
+        .modelContainer(for: Project.self)
     }
 }

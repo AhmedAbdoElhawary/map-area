@@ -7,6 +7,7 @@
 
 import MapKit
 import Observation
+import SwiftData
 import SwiftUI
 
 struct Drawing {
@@ -23,6 +24,13 @@ final class MapViewModel {
     private var history: [Drawing] = []
     var message: LocalizedStringResource?
     var isLocationAlertShown = false
+    var isCloseAlertShown = false
+    var isNameAlertShown = false
+
+    /// nil until the drawing is saved
+    private(set) var project: Project?
+    private var closesAfterSave = false
+    private var onClose: (() -> Void)?
 
     var position = startPosition(
         at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
@@ -279,8 +287,16 @@ extension MapViewModel {
     }
 
     func closeProject() {
-        remember()
+        /// a closed shape was saved or left on purpose, so undo doesn't bring it back
+        if isShapeClosed || project != nil {
+            history = []
+        } else {
+            remember()
+        }
         drawing = Drawing()
+        project = nil
+        onClose?()
+        onClose = nil
     }
     
     func startCut() {
@@ -309,11 +325,66 @@ extension MapViewModel {
     }
 }
 
+// MARK: - Saved projects
+extension MapViewModel {
+    var isShapeClosed: Bool { drawing.isCutting || isAreaClosed }
+    var isSaved: Bool { project?.shapes == closedShapes }
+
+    private var closedShapes: [[Corner]] {
+        ([0] + closedCutOuts).map { drawing.shapes[$0].map(Corner.init) }
+    }
+
+    func open(_ project: Project, onClose: @escaping () -> Void) {
+        self.project = project
+        self.onClose = onClose
+        history = []
+        drawing = Drawing(
+            shapes: project.shapes.map { $0.map(\.coordinate) },
+            /// the map fills them once it moves to the area
+            points: project.shapes.map { _ in [] }
+        )
+    }
+
+    func tapClose() {
+        if isShapeClosed, !isSaved {
+            isCloseAlertShown = true
+        } else {
+            closeProject()
+        }
+    }
+
+    func tapSave(thenClose: Bool = false, in context: ModelContext) {
+        closesAfterSave = thenClose
+        if let project {
+            save(as: project.name, in: context)
+        } else {
+            isNameAlertShown = true
+        }
+    }
+
+    func save(as name: String, in context: ModelContext) {
+        guard let area else { return }
+        let project = project ?? Project(name: name)
+        project.shapes = closedShapes
+        project.squareMeters = area
+        project.date = .now
+        /// the old photos have the old shape
+        project.satellitePhoto = nil
+        project.standardPhoto = nil
+        context.insert(project)
+        try? context.save()
+
+        self.project = project
+        Task { await project.loadDetails() }
+        if closesAfterSave { closeProject() }
+    }
+}
+
 // MARK: - Area and crossed lines
 extension MapViewModel {
     /// square meters, without the cut-outs
     var area: Double? {
-        guard drawing.isCutting || isAreaClosed, warning == nil else {
+        guard isShapeClosed, warning == nil else {
             return nil
         }
         return squareMeters(drawing.shapes[0]) - cutOutsArea

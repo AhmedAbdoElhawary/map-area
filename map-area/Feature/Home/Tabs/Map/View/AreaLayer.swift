@@ -87,7 +87,7 @@ struct AreaLayerMap: View {
 }
 
 
-private struct LengthTag: View {
+struct LengthTag: View {
     let meters: CLLocationDistance
     @AppStorage("units") private var units = UnitSystem.automatic
 

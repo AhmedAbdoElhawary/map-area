@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum AreaUnit {
+enum AreaUnit: String, Codable {
     case sqFt, acre, m2, hectare, kirat, feddan
 
     var title: LocalizedStringResource {
@@ -31,6 +31,18 @@ enum AreaUnit {
         case .feddan: 4200.8333
         }
     }
+
+    func digits(for value: Double) -> Int {
+        if self == .sqFt || self == .m2 { return value < 100 ? 1 : 0 }
+        return value < 1 ? 4 : 2
+    }
+
+    /// rounded as it's printed, so the total is the same on a calculator
+    func count(in squareMeters: Double) -> Double {
+        let value = squareMeters / self.squareMeters
+        let scale = pow(10, Double(digits(for: value)))
+        return (value * scale).rounded() / scale
+    }
 }
 
 enum UnitSystem: String, CaseIterable {
@@ -49,6 +61,10 @@ enum UnitSystem: String, CaseIterable {
         guard self == .automatic else { return self }
         if Locale.current.region == .egypt { return .feddan }
         return Locale.current.measurementSystem == .metric ? .hectares : .feet
+    }
+
+    var priceUnits: [AreaUnit] {
+        current == .feddan ? [.m2, .kirat, .feddan] : [small, large]
     }
 
     var small: AreaUnit { current == .feet ? .sqFt : .m2 }

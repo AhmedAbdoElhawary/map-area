@@ -26,10 +26,12 @@ final class MapViewModel {
     var isLocationAlertShown = false
     var isCloseAlertShown = false
     var isNameAlertShown = false
+    var exportedProject: Project?
 
     /// nil until the drawing is saved
     private(set) var project: Project?
     private var closesAfterSave = false
+    private var exportsAfterSave = false
     private var onClose: (() -> Void)?
 
     var position = startPosition(
@@ -353,8 +355,21 @@ extension MapViewModel {
         }
     }
 
-    func tapSave(thenClose: Bool = false, in context: ModelContext) {
+    func tapExport(in context: ModelContext) {
+        if isSaved {
+            exportedProject = project
+        } else {
+            tapSave(thenExport: true, in: context)
+        }
+    }
+
+    func tapSave(
+        thenClose: Bool = false,
+        thenExport: Bool = false,
+        in context: ModelContext
+    ) {
         closesAfterSave = thenClose
+        exportsAfterSave = thenExport
         if let project {
             save(as: project.name, in: context)
         } else {
@@ -376,6 +391,7 @@ extension MapViewModel {
 
         self.project = project
         Task { await project.loadDetails() }
+        if exportsAfterSave { exportedProject = project }
         if closesAfterSave { closeProject() }
     }
 }
@@ -387,7 +403,7 @@ extension MapViewModel {
         guard isShapeClosed, warning == nil else {
             return nil
         }
-        return squareMeters(drawing.shapes[0]) - cutOutsArea
+        return drawing.shapes[0].squareMeters - cutOutsArea
     }
 
     var cutOutsArea: Double {
@@ -395,9 +411,7 @@ extension MapViewModel {
     }
 
     var perimeter: CLLocationDistance {
-        zip(drawing.shapes[0], drawing.shapes[0].dropFirst())
-            .map { $0.distance(to: $1) }
-            .reduce(0, +)
+        drawing.shapes[0].lengths.reduce(0, +)
     }
 
     /// the last one is still open while cutting
@@ -406,7 +420,7 @@ extension MapViewModel {
     }
 
     func cutOutArea(at index: Int) -> Double {
-        squareMeters(drawing.shapes[index])
+        drawing.shapes[index].squareMeters
     }
 
     func cutOutCenter(at index: Int) -> CGPoint {
@@ -458,11 +472,13 @@ extension MapViewModel {
         (line.1.x - line.0.x) * (point.y - line.0.y)
             - (line.1.y - line.0.y) * (point.x - line.0.x)
     }
+}
 
-    private func squareMeters(_ shape: [CLLocationCoordinate2D]) -> Double {
-        guard let first = shape.first else { return 0 }
+extension [CLLocationCoordinate2D] {
+    var squareMeters: Double {
+        guard let first else { return 0 }
         let start = MKMapPoint(first)
-        let corners = shape.map(MKMapPoint.init)
+        let corners = map(MKMapPoint.init)
         var sum = 0.0
 
         for (a, b) in zip(corners, corners.dropFirst()) {
@@ -474,10 +490,14 @@ extension MapViewModel {
         let height = start.distance(to: MKMapPoint(x: start.x, y: start.y + 1000))
         return abs(sum) / 2 * (width / 1000) * (height / 1000)
     }
+
+    var lengths: [CLLocationDistance] {
+        zip(self, dropFirst()).map { $0.distance(to: $1) }
+    }
 }
 
 extension CLLocationCoordinate2D {
-    fileprivate func distance(to other: CLLocationCoordinate2D)
+    func distance(to other: CLLocationCoordinate2D)
         -> CLLocationDistance
     {
         MKMapPoint(self).distance(to: MKMapPoint(other))

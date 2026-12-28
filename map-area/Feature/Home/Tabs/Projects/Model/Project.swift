@@ -37,6 +37,12 @@ final class Project {
     @Attribute(.externalStorage) var satellitePhoto: Data?
     @Attribute(.externalStorage) var standardPhoto: Data?
 
+    var price: Double?
+    /// nil when the price is for the whole area
+    var priceUnit: AreaUnit?
+    var clientName = ""
+    var note = ""
+
     init(name: String) {
         self.name = name
     }

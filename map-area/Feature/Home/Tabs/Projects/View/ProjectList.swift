@@ -16,6 +16,7 @@ struct ProjectList: View {
     @AppStorage("units") private var units = UnitSystem.automatic
     @State private var text = ""
     @State private var selected: Project?
+    @State private var exported: Project?
     @State private var isRenameShown = false
     @State private var isDeleteShown = false
 
@@ -32,6 +33,7 @@ struct ProjectList: View {
                     title: Strings.thisWeek,
                     projects: thisWeek,
                     onOpen: onOpen,
+                    onExport: { exported = $0 },
                     onRename: rename,
                     onDelete: delete
                 )
@@ -39,6 +41,7 @@ struct ProjectList: View {
                     title: Strings.earlier,
                     projects: earlier,
                     onOpen: onOpen,
+                    onExport: { exported = $0 },
                     onRename: rename,
                     onDelete: delete
                 )
@@ -59,6 +62,7 @@ struct ProjectList: View {
             prompt: Text(Strings.searchProjectsOrText)
         )
         .autocorrectionDisabled()
+        .sheet(item: $exported) { ExportPage(project: $0) }
         .modifier(
             NameAlert(
                 title: Strings.rename,
@@ -115,6 +119,7 @@ private struct ProjectSection: View {
     let title: LocalizedStringResource
     let projects: [Project]
     let onOpen: (Project) -> Void
+    let onExport: (Project) -> Void
     let onRename: (Project) -> Void
     let onDelete: (Project) -> Void
 
@@ -126,6 +131,7 @@ private struct ProjectSection: View {
             ForEach(projects) { project in
                 ProjectCard(project: project) { onOpen(project) }
                     .contextMenu {
+                        Button(Strings.exportPdf) { onExport(project) }
                         Button(Strings.rename) { onRename(project) }
                         Button(Strings.delete, role: .destructive) {
                             onDelete(project)

@@ -60,7 +60,7 @@ struct MapSheet: ViewModifier {
 }
 
 private struct BottomSheet: View {
-    let vm: MapViewModel
+    @Bindable var vm: MapViewModel
     let proxy: MapProxy
     @Binding var sheetHeight: CGFloat
     @AppStorage("units") private var units = UnitSystem.automatic
@@ -120,6 +120,7 @@ private struct BottomSheet: View {
         .interactiveDismissDisabled()
         .modifier(LocationAlert(vm: vm, isInSheet: true))
         .modifier(SaveAlerts(vm: vm))
+        .sheet(item: $vm.exportedProject) { ExportPage(project: $0) }
     }
 }
 
@@ -247,10 +248,10 @@ private struct Details: View {
 
                         BaseButton(
                             icon: Image.quote,
-                            title: Strings.createQuotePdf,
+                            title: Strings.exportPdf,
                             infiniteWidth: true
                         ) {
-
+                            vm.tapExport(in: context)
                         }
                     }
                 } else {

@@ -309,4 +309,12 @@ enum Strings {
     static func kiratAndSahm(kirat: String, sahm: String) -> LocalizedStringResource {
         LocalizedStringResource("kiratAndSahm", defaultValue: "\(kirat) kirat \(sahm) sahm")
     }
+    static let exportPdf = LocalizedStringResource("exportPdf", defaultValue: "Export PDF")
+    static let area = LocalizedStringResource("area", defaultValue: "Area")
+    static let priceIsFor = LocalizedStringResource("priceIsFor", defaultValue: "Price is for")
+    static let wholeArea = LocalizedStringResource("wholeArea", defaultValue: "Whole area")
+    static let note = LocalizedStringResource("note", defaultValue: "Note")
+    static let yourName = LocalizedStringResource("yourName", defaultValue: "Your name")
+    static let yourDetails = LocalizedStringResource("yourDetails", defaultValue: "Your details")
+    static let savedForNextText = LocalizedStringResource("savedForNextText", defaultValue: "Saved for your next PDFs.")
 }

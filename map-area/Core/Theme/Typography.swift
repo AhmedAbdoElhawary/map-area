@@ -94,27 +94,21 @@ private struct TextStyleModifier: ViewModifier {
         let scale = isFixed ? 1 : min(percent.wrappedValue / 100, maxScale)
         let fontSize = (isArabic ? size + arabicExtra : size) * scale
 
-        content
-            .font(isSerif ? serif(fontSize, isArabic: isArabic) : .system(size: fontSize, weight: weight))
-            .lineHeight(.multiple(factor: isArabic ? 1.5 : isSerif ? 1.23 : 1.3))
+        let lineHeight = isArabic ? 1.5 : isSerif ? 1.23 : 1.3
+        let text = content
+            .font(
+                isSerif
+                    ? Font(Fonts.uiSerif(fontSize, isMedium: weight == .medium, isArabic: isArabic))
+                    : .system(size: fontSize, weight: weight)
+            )
             .tracking(isArabic ? 0 : tracking * fontSize)
             .textCase(isUppercase && !isArabic ? .uppercase : nil)
-    }
 
-    /// built by hand because .custom has no medium fraunces, and can't mix fraunces numbers with amiri letters
-    private func serif(_ fontSize: CGFloat, isArabic: Bool) -> Font {
-        Fonts.register
-        let isMedium = weight == .medium
-        /// amiri has only regular and bold, so fraunces digits beside it match them
-        let axis = isArabic ? (isMedium ? 400 : 700) : (isMedium ? 500 : 600)
-        let amiri = UIFontDescriptor(fontAttributes: [.name: isMedium ? "Amiri-Regular" : "Amiri-Bold"])
-        let descriptor = UIFontDescriptor(fontAttributes: [
-            .family: Fonts.serif,
-            .cascadeList: [amiri],
-            UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [
-                0x7767_6874: axis, 0x6F70_737A: fontSize, // wght, opsz
-            ],
-        ])
-        return Font(UIFont(descriptor: descriptor, size: fontSize))
+        if #available(iOS 26, *) {
+            text.lineHeight(.multiple(factor: lineHeight))
+        } else {
+            /// a font's own line is about 1.2 of its size
+            text.lineSpacing((lineHeight - 1.2) * fontSize)
+        }
     }
 }

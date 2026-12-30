@@ -121,11 +121,6 @@ private struct AboutSection: View {
         } header: {
             Text(Strings.about)
                 .overline()
-        } footer: {
-            Text(Strings.noAdsNoAccount)
-                .footnote()
-                .frame(maxWidth: .infinity)
-                .padding(.top, Gap.s12)
         }
     }
 }
@@ -159,8 +154,12 @@ private struct SettingsLink: View {
 
                 Spacer()
 
-                UImage(image: .forward, size: Size.iconTinyx12)
-                    .foregroundStyle(.vInkMuted)
+                /// same as the arrow the list draws for the other rows
+                Image(systemName: Images.syForward)
+                    .font(.body.weight(.semibold))
+                    .imageScale(.small)
+                    .foregroundStyle(Color(.tertiaryLabel))
+                    .padding(.trailing, 2)
             }
         }
     }

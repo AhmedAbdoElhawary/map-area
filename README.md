@@ -11,6 +11,10 @@ It's a native iPhone app for iOS 18 and later, in English and Arabic.
 | --- | --- | --- |
 | ![A yard on the map with its area](docs/images/measure.png) | ![The saved projects](docs/images/projects.png) | ![The PDF for the client](docs/images/pdf.png) |
 
+| Cut-outs | Search | Settings |
+| --- | --- | --- |
+| ![A cut-out inside the area](docs/images/cutout.png) | ![Searching for an address](docs/images/search.png) | ![The settings in dark mode](docs/images/settings.png) |
+
 ## What it does
 
 - Tap each corner on the map. Drag a corner to fix it, a magnifier helps you see the exact place.

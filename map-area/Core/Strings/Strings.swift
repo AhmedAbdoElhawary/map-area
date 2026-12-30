@@ -109,8 +109,7 @@ enum Strings {
     static let newProject = LocalizedStringResource("newProject", defaultValue: "New project")
     static let newZone = LocalizedStringResource("newZone", defaultValue: "New zone")
     static let next = LocalizedStringResource("next", defaultValue: "Next")
-    // TODO(ahmed): don't show it before icloud works, projects are only on the phone now
-    static let noAccountNeededText = LocalizedStringResource("noAccountNeededText", defaultValue: "No account needed. Projects stay on your iPhone and in your iCloud.")
+    static let noAccountNeededText = LocalizedStringResource("noAccountNeededText", defaultValue: "No account needed. Projects stay on your iPhone.")
     static let noMadeWithText = LocalizedStringResource("noMadeWithText", defaultValue: "No “Made with Plotwise” line on your PDFs.")
     static let noProjectsYet = LocalizedStringResource("noProjectsYet", defaultValue: "No projects yet")
     static let north = LocalizedStringResource("north", defaultValue: "N")
@@ -132,7 +131,7 @@ enum Strings {
     static let onlyWhileYouText = LocalizedStringResource("onlyWhileYouText", defaultValue: "Only while you use the app")
     static let onThePdf = LocalizedStringResource("onThePdf", defaultValue: "On the PDF")
     static let optional = LocalizedStringResource("optional", defaultValue: "Optional")
-    static let outlineAYardText = LocalizedStringResource("outlineAYardText", defaultValue: "Outline a yard, a lot or a roof on the satellite map. Get the area, the materials and a quote you can send.")
+    static let outlineAYardText = LocalizedStringResource("outlineAYardText", defaultValue: "Outline a yard, a lot or a roof on the satellite map. Get the area and a PDF you can send.")
     static let patio = LocalizedStringResource("patio", defaultValue: "Patio")
     static let patios = LocalizedStringResource("patios", defaultValue: "Patios")
     static let pavers = LocalizedStringResource("pavers", defaultValue: "Pavers")
@@ -154,7 +153,7 @@ enum Strings {
     static let preparedFor = LocalizedStringResource("preparedFor", defaultValue: "PREPARED FOR")
     static let previewQuote = LocalizedStringResource("previewQuote", defaultValue: "Preview quote")
     static let price = LocalizedStringResource("price", defaultValue: "Price")
-    static let priceItSendText = LocalizedStringResource("priceItSendText", defaultValue: "Price it. Send the quote.")
+    static let priceItSendText = LocalizedStringResource("priceItSendText", defaultValue: "Price it. Send the PDF.")
     static func pricePer(_ unit: String) -> LocalizedStringResource {
         LocalizedStringResource("pricePer", defaultValue: "Price per \(unit)")
     }
@@ -309,4 +308,14 @@ enum Strings {
     static func kiratAndSahm(kirat: String, sahm: String) -> LocalizedStringResource {
         LocalizedStringResource("kiratAndSahm", defaultValue: "\(kirat) kirat \(sahm) sahm")
     }
+    static let exportPdf = LocalizedStringResource("exportPdf", defaultValue: "Export PDF")
+    static let area = LocalizedStringResource("area", defaultValue: "Area")
+    static let priceIsFor = LocalizedStringResource("priceIsFor", defaultValue: "Price is for")
+    static let wholeArea = LocalizedStringResource("wholeArea", defaultValue: "Whole area")
+    static let note = LocalizedStringResource("note", defaultValue: "Note")
+    static let yourName = LocalizedStringResource("yourName", defaultValue: "Your name")
+    static let yourDetails = LocalizedStringResource("yourDetails", defaultValue: "Your details")
+    static let savedForNextText = LocalizedStringResource("savedForNextText", defaultValue: "Saved for your next PDFs.")
+    static let addYourPriceText = LocalizedStringResource("addYourPriceText", defaultValue: "Add your price and a note for the client. Plotwise puts them with the map in a clean PDF you can send from your phone.")
+    static let `continue` = LocalizedStringResource("continue", defaultValue: "Continue")
 }

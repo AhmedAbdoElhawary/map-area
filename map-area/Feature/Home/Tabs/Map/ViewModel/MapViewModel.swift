@@ -18,6 +18,13 @@ struct Drawing {
     var isCutting = false
 }
 
+/// a drawing the user didn't save before leaving the app
+private struct Draft: Codable {
+    let shapes: [[Corner]]
+    let isCutting: Bool
+    let projectID: PersistentIdentifier?
+}
+
 @Observable
 final class MapViewModel {
     private(set) var drawing = Drawing()
@@ -26,14 +33,17 @@ final class MapViewModel {
     var isLocationAlertShown = false
     var isCloseAlertShown = false
     var isNameAlertShown = false
+    var exportedProject: Project?
 
     /// nil until the drawing is saved
     private(set) var project: Project?
     private var closesAfterSave = false
+    private var exportsAfterSave = false
     private var onClose: (() -> Void)?
 
     var position = startPosition(
-        at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
+        at: draft?.shapes[0].first?.coordinate
+            ?? CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
 
     var visibleRect: MKMapRect?
@@ -94,7 +104,7 @@ final class MapViewModel {
 
     func moveToUserLocation() async {
         guard let location = await userLocation(),
-            !position.positionedByUser, corners.isEmpty
+            !position.positionedByUser, isEmpty
         else { return }
 
         withAnimation { position = Self.startPosition(at: location) }
@@ -353,8 +363,21 @@ extension MapViewModel {
         }
     }
 
-    func tapSave(thenClose: Bool = false, in context: ModelContext) {
+    func tapExport(in context: ModelContext) {
+        if isSaved {
+            exportedProject = project
+        } else {
+            tapSave(thenExport: true, in: context)
+        }
+    }
+
+    func tapSave(
+        thenClose: Bool = false,
+        thenExport: Bool = false,
+        in context: ModelContext
+    ) {
         closesAfterSave = thenClose
+        exportsAfterSave = thenExport
         if let project {
             save(as: project.name, in: context)
         } else {
@@ -376,7 +399,50 @@ extension MapViewModel {
 
         self.project = project
         Task { await project.loadDetails() }
+        if exportsAfterSave { exportedProject = project }
         if closesAfterSave { closeProject() }
+    }
+}
+
+// MARK: - Unfinished drawing
+extension MapViewModel {
+    private static let draftKey = "draft"
+
+    private static var draft: Draft? {
+        UserDefaults.standard.data(forKey: draftKey)
+            .flatMap { try? JSONDecoder().decode(Draft.self, from: $0) }
+    }
+
+    /// ios closes the app in the background without telling it
+    func keepDraft() {
+        /// the map is not ready, so the old one is not back yet
+        if camera == nil { return }
+        guard !isEmpty, drawing.isCutting || !isSaved else {
+            UserDefaults.standard.removeObject(forKey: Self.draftKey)
+            return
+        }
+
+        let draft = Draft(
+            shapes: drawing.shapes.map { $0.map(Corner.init) },
+            isCutting: drawing.isCutting,
+            projectID: project?.id
+        )
+        UserDefaults.standard.set(try? JSONEncoder().encode(draft), forKey: Self.draftKey)
+    }
+
+    func restoreDraft(in context: ModelContext) {
+        guard isEmpty, let draft = Self.draft else { return }
+        /// or it comes back again after the user closes it
+        UserDefaults.standard.removeObject(forKey: Self.draftKey)
+
+        /// not model(for:), it crashes if the project was deleted
+        let projects = try? context.fetch(FetchDescriptor<Project>())
+        project = projects?.first { $0.id == draft.projectID }
+        drawing = Drawing(
+            shapes: draft.shapes.map { $0.map(\.coordinate) },
+            points: draft.shapes.map { _ in [] },
+            isCutting: draft.isCutting
+        )
     }
 }
 
@@ -387,7 +453,7 @@ extension MapViewModel {
         guard isShapeClosed, warning == nil else {
             return nil
         }
-        return squareMeters(drawing.shapes[0]) - cutOutsArea
+        return drawing.shapes[0].squareMeters - cutOutsArea
     }
 
     var cutOutsArea: Double {
@@ -395,9 +461,7 @@ extension MapViewModel {
     }
 
     var perimeter: CLLocationDistance {
-        zip(drawing.shapes[0], drawing.shapes[0].dropFirst())
-            .map { $0.distance(to: $1) }
-            .reduce(0, +)
+        drawing.shapes[0].lengths.reduce(0, +)
     }
 
     /// the last one is still open while cutting
@@ -406,7 +470,7 @@ extension MapViewModel {
     }
 
     func cutOutArea(at index: Int) -> Double {
-        squareMeters(drawing.shapes[index])
+        drawing.shapes[index].squareMeters
     }
 
     func cutOutCenter(at index: Int) -> CGPoint {
@@ -458,11 +522,13 @@ extension MapViewModel {
         (line.1.x - line.0.x) * (point.y - line.0.y)
             - (line.1.y - line.0.y) * (point.x - line.0.x)
     }
+}
 
-    private func squareMeters(_ shape: [CLLocationCoordinate2D]) -> Double {
-        guard let first = shape.first else { return 0 }
+extension [CLLocationCoordinate2D] {
+    var squareMeters: Double {
+        guard let first else { return 0 }
         let start = MKMapPoint(first)
-        let corners = shape.map(MKMapPoint.init)
+        let corners = map(MKMapPoint.init)
         var sum = 0.0
 
         for (a, b) in zip(corners, corners.dropFirst()) {
@@ -470,16 +536,23 @@ extension MapViewModel {
             sum -= (b.x - start.x) * (a.y - start.y)
         }
         /// not MKMetersPerMapPointAtLatitude, it makes the area 0.5% smaller
-        let width = start.distance(to: MKMapPoint(x: start.x + 1000, y: start.y))
-        let height = start.distance(to: MKMapPoint(x: start.x, y: start.y + 1000))
+        let width = first.distance(to: MKMapPoint(x: start.x + 1000, y: start.y).coordinate)
+        let height = first.distance(to: MKMapPoint(x: start.x, y: start.y + 1000).coordinate)
         return abs(sum) / 2 * (width / 1000) * (height / 1000)
+    }
+
+    var lengths: [CLLocationDistance] {
+        zip(self, dropFirst()).map { $0.distance(to: $1) }
     }
 }
 
 extension CLLocationCoordinate2D {
-    fileprivate func distance(to other: CLLocationCoordinate2D)
+    func distance(to other: CLLocationCoordinate2D)
         -> CLLocationDistance
     {
-        MKMapPoint(self).distance(to: MKMapPoint(other))
+        /// not MKMapPoint, for it the earth is a ball and it's off by up to 0.7%
+        CLLocation(latitude: latitude, longitude: longitude).distance(
+            from: CLLocation(latitude: other.latitude, longitude: other.longitude)
+        )
     }
 }

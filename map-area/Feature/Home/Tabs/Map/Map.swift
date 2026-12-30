@@ -6,22 +6,28 @@
 //
 
 import MapKit
+import SwiftData
 import SwiftUI
 
 struct MapView: View {
     @Bindable var vm: MapViewModel
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var context
+    @Namespace private var mapScope
     @FocusState private var isSearching: Bool
     @AppStorage("isDrawedPinBefore") private var isDrawedBefore = false
     @AppStorage("isSatellite") private var isSatellite = true
 
     var body: some View {
         MapReader { proxy in
-            Map(position: $vm.position) { UserAnnotation() }
+            Map(position: $vm.position, scope: mapScope) { UserAnnotation() }
                 .mapStyle(
                     isSatellite
                         ? .hybrid(elevation: .realistic)
                         : .standard(elevation: .realistic)
                 )
+                /// their places are under our buttons
+                .mapControls {}
                 .onMapCameraChange(frequency: .continuous) { context in
                     vm.camera = context.camera
                     vm.visibleRect = context.rect
@@ -55,6 +61,11 @@ struct MapView: View {
                     )
                 }
                 .overlay(alignment: .topTrailing) {
+                    MapCompass(scope: mapScope)
+                        .padding(.top, 71)
+                        .padding(.trailing, Gap.s16)
+                }
+                .overlay(alignment: .topTrailing) {
                     ToolActions(vm: vm, proxy: proxy)
                         .padding(.top, 142)
                         .padding(.trailing, Gap.s16)
@@ -74,9 +85,17 @@ struct MapView: View {
 
                 }
                 .modifier(LocationAlert(vm: vm, isInSheet: false))
+                /// the map is ready only once, on launch
+                .onChange(of: vm.camera == nil) {
+                    vm.restoreDraft(in: context)
+                }
+                .onChange(of: scenePhase) {
+                    if scenePhase != .active { vm.keepDraft() }
+                }
                 .task {
                     await vm.moveToUserLocation()
                 }
+                .mapScope(mapScope)
         }
     }
 }

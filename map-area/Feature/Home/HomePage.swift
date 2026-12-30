@@ -15,8 +15,8 @@ enum AppTab: Hashable {
 }
 
 struct HomePage: View {
-    @State var selectedTab: AppTab = .map
-    @State private var vm = MapViewModel()
+    let vm: MapViewModel
+    @State private var selectedTab: AppTab = .map
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -62,6 +62,6 @@ struct HomePage: View {
 }
 
 #Preview {
-    HomePage()
+    HomePage(vm: MapViewModel())
         .modelContainer(for: Project.self, inMemory: true)
 }

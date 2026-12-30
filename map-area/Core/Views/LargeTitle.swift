@@ -7,15 +7,25 @@
 
 import SwiftUI
 
-extension View {
-    func largeTitle(_ title: LocalizedStringResource) -> some View {
-        navigationTitle(Text(title))
-            .toolbar {
-                ToolbarItem(placement: .largeTitle) {
-                    Text(title)
-                        .titleLarge()
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
+/// not a toolbar item, going back in arabic shows it on the left for a moment
+enum LargeTitle {
+    static func setFont() {
+        let directions: [UITraitEnvironmentLayoutDirection] = [.leftToRight, .rightToLeft]
+
+        for direction in directions {
+            let isArabic = direction == .rightToLeft
+            let font = UIFontMetrics(forTextStyle: .largeTitle).scaledFont(
+                for: Fonts.uiSerif(34, isArabic: isArabic),
+                maximumPointSize: 34 * 1.2
+            )
+            UINavigationBar.appearance(for: UITraitCollection(layoutDirection: direction))
+                .largeTitleTextAttributes = [
+                    .font: font,
+                    .foregroundColor: UIColor.vInk,
+                    .kern: isArabic ? 0 : -0.68,
+                    /// or the tail of ع is cut
+                    .baselineOffset: isArabic ? 6 : 0,
+                ]
+        }
     }
 }

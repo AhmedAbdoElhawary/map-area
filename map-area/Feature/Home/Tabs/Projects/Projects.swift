@@ -23,7 +23,7 @@ struct ProjectsView: View {
                 }
             }
             .background(.vGround)
-            .largeTitle(Strings.projects)
+            .navigationTitle(Text(Strings.projects))
             /// with .large the search bar makes the title start small
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar {
@@ -92,23 +92,18 @@ private struct MeasureCard: View {
     let text: LocalizedStringResource
 
     var body: some View {
-        Button{
-            
-        }label:{
-            VStack(alignment: .leading, spacing: Gap.s6) {
-                image
-                    .foregroundStyle(.vPrimary)
+        VStack(alignment: .leading, spacing: Gap.s6) {
+            image
+                .foregroundStyle(.vPrimary)
 
-                Text(title)
-                    .labelStrong()
+            Text(title)
+                .labelStrong()
 
-                Text(text)
-                    .caption()
-            }
-            .padding(Gap.s12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(.vSurfaceRaised, in: .rect(cornerRadius: Radius.controlx16))
+            Text(text)
+                .caption()
         }
-        .buttonStyle(PressStyle())
+        .padding(Gap.s12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(.vSurfaceRaised, in: .rect(cornerRadius: Radius.controlx16))
     }
 }

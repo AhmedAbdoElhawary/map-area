@@ -19,7 +19,7 @@ struct TopBar: View {
         let isEmpty = vm.isEmpty
         let trailingWidth = isSearching ? cancelWidth : Size.tapx44
 
-        GlassEffectContainer(spacing: 10) {
+        GlassGroup {
             ZStack(alignment: .topLeading) {
                 GlassButton(
                     icon: .close,
@@ -62,29 +62,6 @@ struct TopBar: View {
             Motion.resolved(Motion.standard, reduce: reduceMotion),
             value: isSearching
         )
-    }
-}
-
-private struct SearchButton: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: Gap.s8) {
-                UImage(image: .search, size: Size.iconSmallx18)
-                    .foregroundStyle(.vInkMuted)
-
-                Text(Strings.searchAnAddress)
-                    .subhead()
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, Gap.s16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: Size.tapx44)
-            .modifier(MapGlass(radius: Radius.buttonMax))
-            .contentShape(.capsule)
-        }
-        .buttonStyle(PressStyle())
     }
 }
 

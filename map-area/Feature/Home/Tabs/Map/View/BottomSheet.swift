@@ -14,6 +14,8 @@ struct MapSheet: ViewModifier {
     let proxy: MapProxy
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sheetHeight: CGFloat = 270
+    @State private var lowHeight: CGFloat = 130
+    @State private var mediumHeight: CGFloat = 270
     @State private var mapHeight: CGFloat = 0
     @State private var safeBottom: CGFloat = 0
 
@@ -31,7 +33,25 @@ struct MapSheet: ViewModifier {
                 value: isShown
             )
             .sheet(isPresented: .constant(isShown)) {
-                BottomSheet(vm: vm, proxy: proxy, sheetHeight: $sheetHeight)
+                BottomSheet(
+                    vm: vm,
+                    proxy: proxy,
+                    sheetHeight: $sheetHeight,
+                    lowHeight: $lowHeight,
+                    mediumHeight: $mediumHeight
+                )
+            }
+            .background {
+                /// a sheet can miss a new height while it opens, so it needs the right one before
+                if !isShown {
+                    SheetContent(
+                        vm: vm,
+                        proxy: proxy,
+                        lowHeight: $lowHeight,
+                        mediumHeight: $mediumHeight
+                    )
+                    .hidden()
+                }
             }
             .onGeometryChange(for: CGFloat.self) {
                 $0.size.height + $0.safeAreaInsets.bottom
@@ -60,19 +80,58 @@ struct MapSheet: ViewModifier {
 }
 
 private struct BottomSheet: View {
-    let vm: MapViewModel
+    @Bindable var vm: MapViewModel
     let proxy: MapProxy
     @Binding var sheetHeight: CGFloat
-    @AppStorage("units") private var units = UnitSystem.automatic
+    @Binding var lowHeight: CGFloat
+    @Binding var mediumHeight: CGFloat
     @State private var isMedium = true
-    @State private var lowHeight: CGFloat = 130
-    @State private var mediumHeight: CGFloat = 270
     @State private var height: CGFloat = 0
 
     var body: some View {
         /// 0 is low and 1 is medium
         let progress = (height - lowHeight) / (mediumHeight - lowHeight)
 
+        SheetContent(
+            vm: vm,
+            proxy: proxy,
+            progress: progress,
+            lowHeight: $lowHeight,
+            mediumHeight: $mediumHeight
+        )
+        .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+            height = $0
+        }
+        .presentationDetents(
+            [.height(lowHeight), .height(mediumHeight)],
+            selection: Binding {
+                .height(isMedium ? mediumHeight : lowHeight)
+            } set: {
+                isMedium = $0 == .height(mediumHeight)
+            }
+        )
+        .onChange(of: isMedium ? mediumHeight : lowHeight, initial: true) {
+            sheetHeight = $1
+        }
+        .presentationDragIndicator(.visible)
+        .presentationBackgroundInteraction(.enabled)
+        .interactiveDismissDisabled()
+        .modifier(LocationAlert(vm: vm, isInSheet: true))
+        .modifier(SaveAlerts(vm: vm))
+        .sheet(item: $vm.exportedProject) { ExportPage(project: $0) }
+    }
+}
+
+private struct SheetContent: View {
+    let vm: MapViewModel
+    let proxy: MapProxy
+    var progress: CGFloat = 1
+    @Binding var lowHeight: CGFloat
+    @Binding var mediumHeight: CGFloat
+    @AppStorage("units") private var units = UnitSystem.automatic
+
+    var body: some View {
         VStack(alignment: .leading, spacing: Gap.s12) {
             Readout(vm: vm, units: units)
 
@@ -100,26 +159,6 @@ private struct BottomSheet: View {
         }
         /// or the low sheet squeezes it
         .fixedSize(horizontal: false, vertical: true)
-        .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
-            height = $0
-        }
-        .presentationDetents(
-            [.height(lowHeight), .height(mediumHeight)],
-            selection: Binding {
-                .height(isMedium ? mediumHeight : lowHeight)
-            } set: {
-                isMedium = $0 == .height(mediumHeight)
-            }
-        )
-        .onChange(of: isMedium ? mediumHeight : lowHeight, initial: true) {
-            sheetHeight = $1
-        }
-        .presentationDragIndicator(.visible)
-        .presentationBackgroundInteraction(.enabled)
-        .interactiveDismissDisabled()
-        .modifier(LocationAlert(vm: vm, isInSheet: true))
-        .modifier(SaveAlerts(vm: vm))
     }
 }
 
@@ -247,10 +286,10 @@ private struct Details: View {
 
                         BaseButton(
                             icon: Image.quote,
-                            title: Strings.createQuotePdf,
+                            title: Strings.exportPdf,
                             infiniteWidth: true
                         ) {
-
+                            vm.tapExport(in: context)
                         }
                     }
                 } else {
@@ -272,16 +311,16 @@ private struct Details: View {
 private struct Card: View {
     let title: LocalizedStringResource
     let value: Text
+    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         VStack(alignment: .leading) {
             Text(title)
                 .caption()
 
-            value
+            /// or the minus flips the number and the unit in arabic
+            (Text(verbatim: layoutDirection == .rightToLeft ? "\u{200F}" : "") + value)
                 .value()
-                /// or the minus flips the number and the unit in arabic
-                .writingDirection(strategy: .layoutBased)
         }
         .lineLimit(1)
         .minimumScaleFactor(0.7)

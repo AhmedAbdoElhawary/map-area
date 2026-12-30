@@ -14,7 +14,7 @@ struct SettingsView: View {
                 AppSection()
                 AboutSection()
             }
-            .largeTitle(Strings.settings)
+            .navigationTitle(Text(Strings.settings))
         }
     }
 }
@@ -108,6 +108,11 @@ private struct AboutSection: View {
                 Text(Strings.helpAndFeedback)
                     .callout()
             }
+
+            SettingsLink(
+                title: Strings.privacy,
+                url: "https://ahmedabdoelhawary.github.io/map-area/privacy"
+            )
 
             SettingsLink(
                 title: Strings.sourceCodeOnGithub,

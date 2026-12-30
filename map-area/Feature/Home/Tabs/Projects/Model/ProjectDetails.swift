@@ -37,11 +37,25 @@ import SwiftUI
         if address == nil {
             let center = MKMapPoint(x: rect.midX, y: rect.midY).coordinate
             let location = CLLocation(latitude: center.latitude, longitude: center.longitude)
-            let place = try? await MKReverseGeocodingRequest(location: location)?.mapItems.first
+            let place = await Self.place(at: location)
             guard modelContext != nil, let place else { return }
-            address = place.address?.shortAddress ?? place.addressRepresentations?.cityName ?? ""
-            fullAddress = place.address?.fullAddress
+            address = place.short
+            fullAddress = place.full
         }
+    }
+
+    private static func place(at location: CLLocation) async -> (short: String, full: String?)? {
+        if #available(iOS 26, *) {
+            guard let place = try? await MKReverseGeocodingRequest(location: location)?.mapItems.first
+            else { return nil }
+            let short = place.address?.shortAddress ?? place.addressRepresentations?.cityName
+            return (short ?? "", place.address?.fullAddress)
+        }
+
+        guard let place = try? await CLGeocoder().reverseGeocodeLocation(location).first
+        else { return nil }
+        let parts = [place.name, place.locality, place.country].compactMap { $0 }
+        return (place.name ?? place.locality ?? "", parts.joined(separator: ", "))
     }
 
     private func photo(

@@ -18,6 +18,13 @@ struct Drawing {
     var isCutting = false
 }
 
+/// a drawing the user didn't save before leaving the app
+private struct Draft: Codable {
+    let shapes: [[Corner]]
+    let isCutting: Bool
+    let projectID: PersistentIdentifier?
+}
+
 @Observable
 final class MapViewModel {
     private(set) var drawing = Drawing()
@@ -35,7 +42,8 @@ final class MapViewModel {
     private var onClose: (() -> Void)?
 
     var position = startPosition(
-        at: CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
+        at: draft?.shapes[0].first?.coordinate
+            ?? CLLocationCoordinate2D(latitude: 30.0444, longitude: 31.2357)
     )
 
     var visibleRect: MKMapRect?
@@ -96,7 +104,7 @@ final class MapViewModel {
 
     func moveToUserLocation() async {
         guard let location = await userLocation(),
-            !position.positionedByUser, corners.isEmpty
+            !position.positionedByUser, isEmpty
         else { return }
 
         withAnimation { position = Self.startPosition(at: location) }
@@ -396,6 +404,48 @@ extension MapViewModel {
     }
 }
 
+// MARK: - Unfinished drawing
+extension MapViewModel {
+    private static let draftKey = "draft"
+
+    private static var draft: Draft? {
+        UserDefaults.standard.data(forKey: draftKey)
+            .flatMap { try? JSONDecoder().decode(Draft.self, from: $0) }
+    }
+
+    /// ios closes the app in the background without telling it
+    func keepDraft() {
+        /// the map is not ready, so the old one is not back yet
+        if camera == nil { return }
+        guard !isEmpty, drawing.isCutting || !isSaved else {
+            UserDefaults.standard.removeObject(forKey: Self.draftKey)
+            return
+        }
+
+        let draft = Draft(
+            shapes: drawing.shapes.map { $0.map(Corner.init) },
+            isCutting: drawing.isCutting,
+            projectID: project?.id
+        )
+        UserDefaults.standard.set(try? JSONEncoder().encode(draft), forKey: Self.draftKey)
+    }
+
+    func restoreDraft(in context: ModelContext) {
+        guard isEmpty, let draft = Self.draft else { return }
+        /// or it comes back again after the user closes it
+        UserDefaults.standard.removeObject(forKey: Self.draftKey)
+
+        /// not model(for:), it crashes if the project was deleted
+        let projects = try? context.fetch(FetchDescriptor<Project>())
+        project = projects?.first { $0.id == draft.projectID }
+        drawing = Drawing(
+            shapes: draft.shapes.map { $0.map(\.coordinate) },
+            points: draft.shapes.map { _ in [] },
+            isCutting: draft.isCutting
+        )
+    }
+}
+
 // MARK: - Area and crossed lines
 extension MapViewModel {
     /// square meters, without the cut-outs
@@ -486,8 +536,8 @@ extension [CLLocationCoordinate2D] {
             sum -= (b.x - start.x) * (a.y - start.y)
         }
         /// not MKMetersPerMapPointAtLatitude, it makes the area 0.5% smaller
-        let width = start.distance(to: MKMapPoint(x: start.x + 1000, y: start.y))
-        let height = start.distance(to: MKMapPoint(x: start.x, y: start.y + 1000))
+        let width = first.distance(to: MKMapPoint(x: start.x + 1000, y: start.y).coordinate)
+        let height = first.distance(to: MKMapPoint(x: start.x, y: start.y + 1000).coordinate)
         return abs(sum) / 2 * (width / 1000) * (height / 1000)
     }
 
@@ -500,6 +550,9 @@ extension CLLocationCoordinate2D {
     func distance(to other: CLLocationCoordinate2D)
         -> CLLocationDistance
     {
-        MKMapPoint(self).distance(to: MKMapPoint(other))
+        /// not MKMapPoint, for it the earth is a ball and it's off by up to 0.7%
+        CLLocation(latitude: latitude, longitude: longitude).distance(
+            from: CLLocation(latitude: other.latitude, longitude: other.longitude)
+        )
     }
 }

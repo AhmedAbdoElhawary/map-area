@@ -16,7 +16,7 @@ final class FeedbackViewModel {
     private(set) var isSending = false
     private(set) var isSent = false
 
-    // TODO(ahmed): put the web app url from script.google.com (ends with /exec). without it nothing is sent
+    // TODO(ahmed): deploy feedback/Code.gs and put its url here (ends with /exec). without it nothing is sent
     private let scriptUrl = ""
 
     var canSend: Bool {

@@ -103,7 +103,7 @@ struct LengthTag: View {
     }
 }
 
-private struct CutOutTag: View {
+struct CutOutTag: View {
     let meters: Double
     @AppStorage("units") private var units = UnitSystem.automatic
 
